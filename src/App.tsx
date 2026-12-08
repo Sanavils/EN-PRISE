@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { LaunchLoader } from './components/LaunchLoader';
 import { Layout } from './components/Layout';
 import { CollectionPage } from './pages/CollectionPage';
 import { ConfidentialitePage } from './pages/ConfidentialitePage';
@@ -13,6 +14,7 @@ import { PieceDetailPage } from './pages/PieceDetailPage';
 export function App() {
   return (
     <BrowserRouter>
+      <LaunchLoader />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />

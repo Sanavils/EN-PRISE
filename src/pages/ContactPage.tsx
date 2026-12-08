@@ -80,7 +80,6 @@ export function ContactPage() {
             <h1 id="contact-titre" className="page-hero__title">
               {contactCopy.titre}
             </h1>
-            <p className="page-hero__lead">{contactCopy.accroche}</p>
           </div>
         </div>
       </section>
@@ -90,10 +89,7 @@ export function ContactPage() {
           <div className="narrow-section">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <p className="mono" style={{ color: 'var(--graphite)' }}>
-                CANAL STUDIO
-              </p>
-              <p className="section__lead">
-                Pour toute question relative au personnage, aux deux pièces de Prises / 01 ou à la sortie à venir.
+                STUDIO EN PRISE
               </p>
               {siteConfig.contactEmail && (
                 <div className="info-box">
@@ -114,29 +110,33 @@ export function ContactPage() {
             <div>
               {!configured ? (
                 <div className="info-box" role="status">
-                  <p className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <p
+                    className="mono"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.5rem',
+                    }}
+                  >
                     <BarretteSign className="detail-frame__barrette" />
-                    <span>PRÉ-LANCEMENT</span>
+                    <span>À VENIR</span>
                   </p>
                   <p style={{ fontSize: '1.125rem', fontWeight: 500 }}>
                     {contactCopy.indisponible}
                   </p>
-                  <p style={{ color: 'var(--graphite)', lineHeight: 1.55 }}>
-                    {contactCopy.indisponibleDetail}
-                  </p>
                   <div style={{ paddingTop: '0.5rem' }}>
                     <Link to="/collection" className="text-action">
-                      Découvrir Prises / 01
+                      Voir les deux pièces
                     </Link>
                   </div>
                 </div>
               ) : !hasEndpoint ? (
                 <div className="info-box">
                   <p className="mono" style={{ color: 'var(--graphite)' }}>
-                    ÉCRIRE AU STUDIO
+                    CANAL ACTIF
                   </p>
                   <p style={{ color: 'var(--graphite)', lineHeight: 1.55 }}>
-                    Utilisez l’adresse studio indiquée ci-contre pour écrire directement à l’équipe EN PRISE.
+                    Utilisez l’adresse indiquée ci-contre pour écrire au studio EN PRISE.
                   </p>
                 </div>
               ) : state === 'success' ? (
@@ -192,7 +192,7 @@ export function ContactPage() {
                   </div>
 
                   {errorMessage && (
-                    <p className="form-feedback form-feedback--error" role="alert">
+                    <p className="form-feedback" role="alert">
                       {errorMessage}
                     </p>
                   )}

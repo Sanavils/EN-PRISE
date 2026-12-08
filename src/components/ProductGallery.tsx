@@ -92,59 +92,61 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
 
   return (
     <div className="gallery" aria-label={`Galerie de ${pieceName}`}>
-      <div
-        className={`gallery__stage${current.isMacro ? ' gallery__stage--macro' : ''}`}
-      >
-        {current.isMacro && (
-          <CadreDetailSign className="gallery__macro-corners" />
-        )}
-        <img
-          src={current.src}
-          alt={current.alt}
-          width={current.width}
-          height={current.height}
-          loading={activeIndex === 0 ? 'eager' : 'lazy'}
-          fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
-          decoding="async"
-          className={`gallery__img${current.isMacro ? ' gallery__img--macro' : ''}`}
-        />
-        <button
-          ref={zoomTriggerRef}
-          type="button"
-          className="icon-button gallery__zoom-btn"
-          aria-label={`${uiLabels.galerieAgrandir} — ${current.legende}`}
-          onClick={() => setLightboxOpen(true)}
+      <div className="gallery__main-col">
+        <div
+          className={`gallery__stage${current.isMacro ? ' gallery__stage--macro' : ''}`}
         >
-          <ZoomIcon className="icon" />
-        </button>
-      </div>
-
-      <div className="gallery__bar">
-        <div className="gallery__caption-group">
-          <span className="mono gallery__counter">{indexLabel}</span>
           {current.isMacro && (
-            <BarretteSign className="detail-frame__barrette" />
+            <CadreDetailSign className="gallery__macro-corners" />
           )}
-          <span className="gallery__caption">{current.legende}</span>
+          <img
+            src={current.src}
+            alt={current.alt}
+            width={current.width}
+            height={current.height}
+            loading={activeIndex === 0 ? 'eager' : 'lazy'}
+            fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
+            decoding="async"
+            className={`gallery__img${current.isMacro ? ' gallery__img--macro' : ''}`}
+          />
+          <button
+            ref={zoomTriggerRef}
+            type="button"
+            className="icon-button gallery__zoom-btn"
+            aria-label={`${uiLabels.galerieAgrandir} — ${current.legende}`}
+            onClick={() => setLightboxOpen(true)}
+          >
+            <ZoomIcon className="icon" />
+          </button>
         </div>
 
-        <div className="gallery__controls">
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={uiLabels.galeriePrecedente}
-            onClick={showPrevious}
-          >
-            <PrecedentIcon className="icon" />
-          </button>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={uiLabels.galerieSuivante}
-            onClick={showNext}
-          >
-            <SuivantIcon className="icon" />
-          </button>
+        <div className="gallery__bar">
+          <div className="gallery__caption-group">
+            <span className="mono gallery__counter">{indexLabel}</span>
+            {current.isMacro && (
+              <BarretteSign className="detail-frame__barrette" />
+            )}
+            <span className="gallery__caption">{current.legende}</span>
+          </div>
+
+          <div className="gallery__controls">
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={uiLabels.galeriePrecedente}
+              onClick={showPrevious}
+            >
+              <PrecedentIcon className="icon" />
+            </button>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={uiLabels.galerieSuivante}
+              onClick={showNext}
+            >
+              <SuivantIcon className="icon" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -174,7 +176,7 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
               </span>
               <span className="gallery__thumb-label mono">
                 {selected && <BarretteSign className="gallery__thumb-marker" />}
-                <span>{item.legende}</span>
+                <span>{String(idx + 1).padStart(2, '0')}</span>
               </span>
             </button>
           );

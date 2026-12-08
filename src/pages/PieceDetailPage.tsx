@@ -19,7 +19,7 @@ export function PieceDetailPage() {
 
   usePageMeta({
     title: piece?.seoTitle ?? 'Page introuvable | EN PRISE',
-    description: piece?.seoDescription ?? collectionPrises01.intro,
+    description: piece?.seoDescription ?? collectionPrises01.introduction,
     path: piece ? `/pieces/${piece.slug}` : '/pieces',
   });
 
@@ -56,50 +56,34 @@ export function PieceDetailPage() {
 
       <section className="section section--chalk">
         <div className="container">
-          <div className="product-layout">
-            <div className="product-gallery-col">
-              <ProductGallery pieceName={piece.nom} items={piece.galerie} />
-            </div>
-
-            <div className="product-info-col">
-              <header className="product-info__header">
-                <div className="product-info__kicker mono">
-                  <span>{piece.codeReference}</span>
-                  <span className="product-info__type">
+          <div className="monolith-product">
+            <div className="monolith-product__info">
+              <header className="monolith-info__head">
+                <div className="monolith-info__meta mono">
+                  <span className="monolith-info__repere">
                     {piece.iconKey === 'porte-cles' ? (
                       <PorteClesIcon className="icon" />
                     ) : (
                       <PorteBriquetIcon className="icon" />
                     )}
-                    <span>{piece.fonction}</span>
+                    <span>{piece.repere}</span>
+                  </span>
+                  <span className="monolith-info__status">
+                    {piece.statutLibelle}
                   </span>
                 </div>
 
-                <h1 className="product-info__title">{piece.nom}</h1>
-
-                <p className="product-info__status-line mono">
-                  <BarretteSign className="detail-frame__barrette" />
-                  <span>
-                    {collectionPrises01.titre} · {piece.statutLibelle}
-                  </span>
-                </p>
+                <h1 className="monolith-info__title">{piece.nom}</h1>
               </header>
 
-              <p className="product-info__accroche">{piece.accroche}</p>
-              <p className="product-info__description">{piece.description}</p>
+              <p className="monolith-info__text">{piece.texte}</p>
 
-              <div className="product-info__reperes" aria-label="Points observés">
-                {piece.reperesDetails.map((repere, idx) => (
-                  <div key={repere} className="product-info__repere-row">
-                    <span className="mono product-info__repere-num">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span>{repere}</span>
-                  </div>
-                ))}
-              </div>
+              <p className="monolith-info__detail-note mono">
+                <BarretteSign className="detail-frame__barrette" />
+                <span>{piece.legendeDetail}</span>
+              </p>
 
-              <div className="product-info__actions">
+              <div className="monolith-info__actions">
                 <Link to="/#alerte-sortie" className="btn btn--primary-on-chalk">
                   {alertActionLabel}
                 </Link>
@@ -113,21 +97,21 @@ export function PieceDetailPage() {
               {otherPiece && (
                 <Link
                   to={`/pieces/${otherPiece.slug}`}
-                  className="product-crosslink"
+                  className="monolith-info__cross"
                 >
                   <div>
                     <p
                       className="mono"
-                      style={{ color: 'var(--graphite)', marginBottom: '0.35rem' }}
+                      style={{ color: 'var(--graphite)', marginBottom: '0.3rem' }}
                     >
-                      {otherPiece.codeReference} · {otherPiece.fonction}
+                      {otherPiece.repere}
                     </p>
-                    <span className="product-crosslink__action">
+                    <span className="text-action">
                       <span>{piece.autrePieceLabel}</span>
                       <SuivantIcon className="icon" />
                     </span>
                   </div>
-                  <span className="product-crosslink__thumb" aria-hidden="true">
+                  <span className="monolith-info__cross-thumb" aria-hidden="true">
                     <img
                       src={otherPiece.galerie[0].src}
                       alt=""
@@ -139,6 +123,10 @@ export function PieceDetailPage() {
                   </span>
                 </Link>
               )}
+            </div>
+
+            <div className="monolith-product__gallery">
+              <ProductGallery pieceName={piece.nom} items={piece.galerie} />
             </div>
           </div>
         </div>

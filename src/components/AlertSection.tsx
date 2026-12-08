@@ -100,8 +100,7 @@ export function AlertSection() {
             <h2 id="alerte-sortie-titre" className="section__title">
               {alerteCopy.titre}
             </h2>
-            <p className="section__lead">{alerteCopy.texte}</p>
-            <p className="mono alert-notice__meta">{alerteCopy.precision}</p>
+            <p className="section__lead">{alerteCopy.invitation}</p>
           </div>
 
           <div className="alert-panel">
@@ -112,7 +111,6 @@ export function AlertSection() {
                   <span>{collectionPrises01.statutLibelle}</span>
                 </p>
                 <p className="alert-notice__text">{alerteCopy.indisponible}</p>
-                <p className="mono alert-notice__meta">{alerteCopy.precision}</p>
               </div>
             ) : state === 'success' ? (
               <div className="form-stack">
@@ -165,14 +163,14 @@ export function AlertSection() {
                       }
                     }}
                     aria-invalid={state === 'error'}
-                    aria-describedby={errorMessage ? 'alerte-erreur' : 'alerte-precision'}
+                    aria-describedby={errorMessage ? 'alerte-erreur' : undefined}
                     className="field__input"
                     disabled={state === 'submitting'}
                   />
                 </div>
 
                 {errorMessage && (
-                  <p id="alerte-erreur" className="form-feedback form-feedback--error" role="alert">
+                  <p id="alerte-erreur" className="form-feedback" role="alert">
                     {errorMessage}
                   </p>
                 )}
@@ -184,10 +182,6 @@ export function AlertSection() {
                 >
                   {state === 'submitting' ? alerteCopy.boutonEnvoi : alerteCopy.boutonActif}
                 </button>
-
-                <p id="alerte-precision" className="mono alert-notice__meta">
-                  {alerteCopy.precision}
-                </p>
               </form>
             )}
           </div>

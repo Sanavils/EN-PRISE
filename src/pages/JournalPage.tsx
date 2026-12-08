@@ -20,7 +20,6 @@ export function JournalPage() {
             <h1 id="journal-titre" className="page-hero__title">
               {journalPageData.titre}
             </h1>
-            <p className="page-hero__lead">{journalPageData.chapeau}</p>
           </div>
         </div>
       </section>
@@ -28,12 +27,18 @@ export function JournalPage() {
       <article className="section section--chalk">
         <div className="container">
           <div className="journal-article">
-            <div className="journal-article__body">
+            <div className="journal-article__grid">
               <div className="mono" style={{ color: 'var(--graphite)' }}>
-                <p>PIÈCE 02 · À L’ÉPAULE</p>
-                <p style={{ marginTop: '0.35rem' }}>PORTE-BRIQUET</p>
+                <p>02 / PORTE-BRIQUET</p>
+                <p style={{ marginTop: '0.35rem' }}>À L’ÉPAULE</p>
               </div>
-              <p className="journal-article__text">{journalPageData.noteComplete}</p>
+              <div className="journal-article__paragraphs">
+                {journalPageData.paragraphes.map((paragraph) => (
+                  <p key={paragraph} className="journal-article__p">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
 
             <div className="journal-diptych">
@@ -50,13 +55,9 @@ export function JournalPage() {
                       className="journal-plate__img"
                     />
                   </div>
-                  <figcaption className="journal-plate__caption">
-                    <span className="journal-plate__obs">
-                      {planche.observation}
-                    </span>
-                    <span className="mono journal-plate__angle">
-                      {String(index + 1).padStart(2, '0')} · {planche.media.legende}
-                    </span>
+                  <figcaption className="journal-plate__caption mono">
+                    <span>{planche.legende}</span>
+                    <span>{planche.media.legende}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -74,11 +75,11 @@ export function JournalPage() {
               }}
             >
               <Link to="/pieces/a-lepaule" className="btn btn--primary-on-chalk">
-                <span>Voir À l’épaule</span>
+                <span>{journalPageData.lienFin}</span>
                 <SuivantIcon className="icon" />
               </Link>
               <Link to="/collection" className="text-action">
-                <span>Retour à Prises / 01</span>
+                <span>Voir la collection</span>
                 <SuivantIcon className="icon" />
               </Link>
             </div>

@@ -177,23 +177,24 @@ export function Layout() {
 
       <footer className="site-footer">
         <div className="site-footer__inner">
-          <div className="site-footer__brand">
-            <EmblemeTeteSign className="site-footer__emblem" />
-            <div>
-              <p className="site-footer__signature">
-                <span className="wordmark-inline">{brand.nom}</span> — {brand.signature}
-              </p>
-              <p className="site-footer__desc mono">{brand.descripteur}</p>
+          <div className="site-footer__monument">
+            <div className="site-footer__brand-group">
+              <EmblemeTeteSign className="site-footer__emblem" />
+              <span className="site-footer__wordmark">{brand.nom}</span>
             </div>
+            <p className="site-footer__sig mono">{brand.signature}</p>
           </div>
 
-          <nav className="site-footer__links" aria-label="Pied de page">
-            {footerLinks.map((item) => (
-              <Link key={item.to} to={item.to} className="site-footer__link">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="site-footer__bar mono">
+            <span>{brand.nom}</span>
+            <nav className="site-footer__links" aria-label="Pied de page">
+              {footerLinks.map((item) => (
+                <Link key={item.to} to={item.to} className="site-footer__link">
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </footer>
     </div>
