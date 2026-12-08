@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
 import { AlertSection } from '../components/AlertSection';
 import { PieceCard } from '../components/PieceCard';
+import { Reveal } from '../components/Reveal';
+import { TransitionLink } from '../context/TransitionContext';
 import { seoDefaults } from '../data/brand';
 import { collectionPrises01, pieces } from '../data/collection';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -14,14 +15,14 @@ export function CollectionPage() {
 
   return (
     <>
-      <section className="page-hero" aria-labelledby="collection-titre">
+      <section className="page-intro" aria-labelledby="collection-titre">
         <div className="container">
-          <div className="page-hero__inner">
-            <p className="mono section__eyebrow">{collectionPrises01.repere}</p>
-            <h1 id="collection-titre" className="page-hero__title">
+          <div className="page-intro__inner">
+            <p className="mono eyebrow">{collectionPrises01.repere}</p>
+            <h1 id="collection-titre" className="page-intro__title">
               {collectionPrises01.titre}
             </h1>
-            <p className="page-hero__lead">{collectionPrises01.introduction}</p>
+            <p className="page-intro__lead">{collectionPrises01.introduction}</p>
           </div>
         </div>
       </section>
@@ -34,7 +35,7 @@ export function CollectionPage() {
             <span>Objet</span>
           </div>
           {pieces.map((piece) => (
-            <Link
+            <TransitionLink
               key={piece.slug}
               to={`/pieces/${piece.slug}`}
               className="collection-index__row"
@@ -44,19 +45,21 @@ export function CollectionPage() {
               <span className="mono" style={{ color: 'var(--graphite)' }}>
                 {piece.fonction}
               </span>
-            </Link>
+            </TransitionLink>
           ))}
         </div>
       </section>
 
       <section
-        className="section section--chalk"
+        className="collection-pieces-band"
         aria-label="Les deux pièces de Prises / 01"
       >
         <div className="container">
-          <div className="collection-grid">
-            {pieces.map((piece) => (
-              <PieceCard key={piece.slug} piece={piece} showText />
+          <div className="pieces-showcase">
+            {pieces.map((piece, idx) => (
+              <Reveal key={piece.slug} delay={idx * 100}>
+                <PieceCard piece={piece} showText />
+              </Reveal>
             ))}
           </div>
         </div>

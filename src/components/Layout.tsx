@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
+import { TransitionLink } from '../context/TransitionContext';
 import { brand, footerLinks, navigation, uiLabels } from '../data/brand';
 import { EmblemeTeteSign, FermerIcon, MenuIcon } from './Icons';
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { stopScroll, startScroll, scrollToTop, scrollToTarget } =
+    useSmoothScroll();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -15,20 +19,20 @@ export function Layout() {
 
   useEffect(() => {
     if (location.hash) {
-      const targetId = location.hash.slice(1);
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'auto', block: 'start' });
-        return;
-      }
+      const hash = location.hash;
+      const timer = window.setTimeout(() => {
+        scrollToTarget(hash);
+      }, 60);
+      return () => window.clearTimeout(timer);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [location.pathname, location.hash]);
+    scrollToTop(true);
+    return undefined;
+  }, [location.pathname, location.hash, scrollToTop, scrollToTarget]);
 
   useEffect(() => {
     if (!menuOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    stopScroll();
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
@@ -41,18 +45,29 @@ export function Layout() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = '';
+      startScroll();
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, stopScroll, startScroll]);
 
   const handleCloseMenu = () => {
     setMenuOpen(false);
     menuButtonRef.current?.focus();
   };
 
-  const isAlertHashActive =
-    location.pathname === '/' && location.hash === '#alerte-sortie';
+  const isNavItemActive = (to: string) => {
+    if (to.includes('#')) {
+      return location.pathname === '/' && location.hash === '#alerte-sortie';
+    }
+    if (to === '/collection') {
+      return (
+        location.pathname === '/collection' ||
+        location.pathname.startsWith('/pieces/')
+      );
+    }
+    return location.pathname === to;
+  };
 
   return (
     <div className="site-shell">
@@ -62,37 +77,27 @@ export function Layout() {
 
       <header className="site-header">
         <div className="site-header__inner">
-          <Link to="/" className="brand-lockup" aria-label="EN PRISE — Accueil">
+          <TransitionLink
+            to="/"
+            className="brand-lockup"
+            aria-label="EN PRISE — Accueil"
+          >
             <EmblemeTeteSign className="brand-lockup__emblem" />
             <span className="brand-lockup__wordmark">{brand.nom}</span>
-          </Link>
+          </TransitionLink>
 
           <nav className="site-nav" aria-label="Navigation principale">
-            {navigation.map((item) => {
-              const isHashLink = item.to.includes('#');
-              if (isHashLink) {
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className={`site-nav__link${isAlertHashActive ? ' is-active' : ''}`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              }
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `site-nav__link${isActive ? ' is-active' : ''}`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              );
-            })}
+            {navigation.map((item) => (
+              <TransitionLink
+                key={item.to}
+                to={item.to}
+                className={`site-nav__link${
+                  isNavItemActive(item.to) ? ' is-active' : ''
+                }`}
+              >
+                {item.label}
+              </TransitionLink>
+            ))}
           </nav>
 
           <button
@@ -119,7 +124,7 @@ export function Layout() {
           aria-label="Menu de navigation"
         >
           <div className="mobile-drawer__top">
-            <Link
+            <TransitionLink
               to="/"
               className="brand-lockup"
               aria-label="EN PRISE — Accueil"
@@ -127,7 +132,7 @@ export function Layout() {
             >
               <EmblemeTeteSign className="brand-lockup__emblem" />
               <span className="brand-lockup__wordmark">{brand.nom}</span>
-            </Link>
+            </TransitionLink>
             <button
               ref={closeButtonRef}
               type="button"
@@ -141,7 +146,7 @@ export function Layout() {
 
           <nav className="mobile-drawer__nav" aria-label="Navigation mobile">
             {navigation.map((item, idx) => (
-              <Link
+              <TransitionLink
                 key={item.to}
                 to={item.to}
                 className="mobile-drawer__link"
@@ -151,16 +156,16 @@ export function Layout() {
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span>{item.label}</span>
-              </Link>
+              </TransitionLink>
             ))}
-            <Link
+            <TransitionLink
               to="/contact"
               className="mobile-drawer__link"
               onClick={() => setMenuOpen(false)}
             >
               <span className="mono mobile-drawer__index">05</span>
               <span>Contact</span>
-            </Link>
+            </TransitionLink>
           </nav>
 
           <div className="mobile-drawer__foot">
@@ -172,7 +177,9 @@ export function Layout() {
       )}
 
       <main id="contenu-principal" className="site-main" tabIndex={-1}>
-        <Outlet />
+        <div key={location.pathname} className="page-stage">
+          <Outlet />
+        </div>
       </main>
 
       <footer className="site-footer">
@@ -189,9 +196,13 @@ export function Layout() {
             <span>{brand.nom}</span>
             <nav className="site-footer__links" aria-label="Pied de page">
               {footerLinks.map((item) => (
-                <Link key={item.to} to={item.to} className="site-footer__link">
+                <TransitionLink
+                  key={item.to}
+                  to={item.to}
+                  className="site-footer__link"
+                >
                   {item.label}
-                </Link>
+                </TransitionLink>
               ))}
             </nav>
           </div>

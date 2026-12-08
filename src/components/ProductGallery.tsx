@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
 import { uiLabels } from '../data/brand';
 import type { MediaItem } from '../data/media';
 import {
@@ -18,6 +19,7 @@ interface ProductGalleryProps {
 export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const { stopScroll, startScroll } = useSmoothScroll();
 
   const zoomTriggerRef = useRef<HTMLButtonElement>(null);
   const lightboxRef = useRef<HTMLDivElement>(null);
@@ -48,7 +50,7 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
   useEffect(() => {
     if (!lightboxOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    stopScroll();
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
@@ -81,10 +83,11 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = '';
+      startScroll();
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [lightboxOpen, closeLightbox, showPrevious, showNext]);
+  }, [lightboxOpen, closeLightbox, showPrevious, showNext, stopScroll, startScroll]);
 
   const indexLabel = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
     items.length
@@ -95,11 +98,13 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
       <div className="gallery__main-col">
         <div
           className={`gallery__stage${current.isMacro ? ' gallery__stage--macro' : ''}`}
+          onClick={() => setLightboxOpen(true)}
         >
           {current.isMacro && (
             <CadreDetailSign className="gallery__macro-corners" />
           )}
           <img
+            key={current.id}
             src={current.src}
             alt={current.alt}
             width={current.width}
@@ -114,7 +119,10 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
             type="button"
             className="icon-button gallery__zoom-btn"
             aria-label={`${uiLabels.galerieAgrandir} — ${current.legende}`}
-            onClick={() => setLightboxOpen(true)}
+            onClick={(event) => {
+              event.stopPropagation();
+              setLightboxOpen(true);
+            }}
           >
             <ZoomIcon className="icon" />
           </button>
@@ -209,6 +217,7 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
           <div className="lightbox__body">
             <div className="lightbox__figure">
               <img
+                key={current.id}
                 src={current.src}
                 alt={current.alt}
                 width={current.width}
@@ -219,7 +228,9 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
           </div>
 
           <div className="lightbox__bottom">
-            <p className="gallery__caption">{current.legende}</p>
+            <p className="gallery__caption" style={{ color: 'var(--craie)' }}>
+              {current.legende}
+            </p>
             <div className="lightbox__controls">
               <button
                 type="button"

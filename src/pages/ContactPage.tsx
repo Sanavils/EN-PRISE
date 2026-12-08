@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { BarretteSign, ContactIcon, ValiderIcon } from '../components/Icons';
 import { isContactServiceConfigured, siteConfig } from '../config/site';
+import { TransitionLink } from '../context/TransitionContext';
 import { contactCopy, seoDefaults } from '../data/brand';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -73,29 +73,25 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="page-hero" aria-labelledby="contact-titre">
+      <section className="page-intro" aria-labelledby="contact-titre">
         <div className="container">
-          <div className="page-hero__inner">
-            <p className="mono section__eyebrow">{contactCopy.repere}</p>
-            <h1 id="contact-titre" className="page-hero__title">
+          <div className="page-intro__inner">
+            <p className="mono eyebrow">{contactCopy.repere}</p>
+            <h1 id="contact-titre" className="page-intro__title">
               {contactCopy.titre}
             </h1>
           </div>
         </div>
       </section>
 
-      <section className="section section--chalk">
+      <section>
         <div className="container">
           <div className="narrow-section">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <p className="mono" style={{ color: 'var(--graphite)' }}>
-                STUDIO EN PRISE
-              </p>
+              <p className="mono eyebrow">Studio EN PRISE</p>
               {siteConfig.contactEmail && (
                 <div className="info-box">
-                  <p className="mono" style={{ color: 'var(--graphite)' }}>
-                    ADRESSE DIRECTE
-                  </p>
+                  <p className="mono eyebrow">Adresse directe</p>
                   <a
                     href={`mailto:${siteConfig.contactEmail}`}
                     className="text-action"
@@ -119,23 +115,21 @@ export function ContactPage() {
                     }}
                   >
                     <BarretteSign className="detail-frame__barrette" />
-                    <span>À VENIR</span>
+                    <span>À venir</span>
                   </p>
-                  <p style={{ fontSize: '1.125rem', fontWeight: 500 }}>
+                  <p style={{ fontSize: '1.0625rem', fontWeight: 500 }}>
                     {contactCopy.indisponible}
                   </p>
-                  <div style={{ paddingTop: '0.5rem' }}>
-                    <Link to="/collection" className="text-action">
+                  <div style={{ paddingTop: '0.4rem' }}>
+                    <TransitionLink to="/collection" className="text-action">
                       Voir les deux pièces
-                    </Link>
+                    </TransitionLink>
                   </div>
                 </div>
               ) : !hasEndpoint ? (
                 <div className="info-box">
-                  <p className="mono" style={{ color: 'var(--graphite)' }}>
-                    CANAL ACTIF
-                  </p>
-                  <p style={{ color: 'var(--graphite)', lineHeight: 1.55 }}>
+                  <p className="mono eyebrow">Canal actif</p>
+                  <p style={{ color: 'var(--graphite)', lineHeight: 1.6 }}>
                     Utilisez l’adresse indiquée ci-contre pour écrire au studio EN PRISE.
                   </p>
                 </div>

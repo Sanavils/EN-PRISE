@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { TransitionLink } from '../context/TransitionContext';
 import type { PieceData } from '../data/collection';
 import { SuivantIcon } from './Icons';
 
@@ -11,13 +11,13 @@ export function PieceCard({ piece, showText = false }: PieceCardProps) {
   const cover = piece.galerie[0];
 
   return (
-    <article className="piece-entry">
-      <Link
+    <article className="piece-card">
+      <TransitionLink
         to={`/pieces/${piece.slug}`}
-        className="piece-entry__media-link"
+        className="piece-card__visual"
         tabIndex={-1}
       >
-        <div className="piece-entry__stage">
+        <div className="piece-card__stage">
           <img
             src={cover.src}
             alt={cover.alt}
@@ -25,21 +25,24 @@ export function PieceCard({ piece, showText = false }: PieceCardProps) {
             height={cover.height}
             loading="lazy"
             decoding="async"
-            className="piece-entry__img"
+            className="piece-card__img"
           />
         </div>
-      </Link>
+      </TransitionLink>
 
-      <div className="piece-entry__footer">
-        <div className="piece-entry__title-wrap">
-          <Link to={`/pieces/${piece.slug}`} className="piece-entry__name-link">
+      <div className="piece-card__meta">
+        <div className="piece-card__top">
+          <TransitionLink
+            to={`/pieces/${piece.slug}`}
+            className="piece-card__title"
+          >
             <span>{piece.nom}</span>
             <SuivantIcon className="icon" />
-          </Link>
-          <span className="mono piece-entry__ref">{piece.repere}</span>
+          </TransitionLink>
+          <span className="mono piece-card__ref">{piece.repere}</span>
         </div>
 
-        {showText && <p className="piece-entry__desc">{piece.texte}</p>}
+        {showText && <p className="piece-card__desc">{piece.texte}</p>}
       </div>
     </article>
   );

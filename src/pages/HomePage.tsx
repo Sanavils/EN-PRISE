@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
 import { AlertSection } from '../components/AlertSection';
 import { DetailFrame } from '../components/DetailFrame';
 import { EmblemeTeteSign, SuivantIcon } from '../components/Icons';
 import { PieceCard } from '../components/PieceCard';
+import { Reveal } from '../components/Reveal';
 import { isAlertServiceConfigured } from '../config/site';
+import { TransitionLink } from '../context/TransitionContext';
 import { brand, homeCopy, seoDefaults } from '../data/brand';
 import { collectionPrises01, pieces } from '../data/collection';
 import { galeries, personnageMedia } from '../data/media';
@@ -28,106 +29,108 @@ export function HomePage() {
 
   return (
     <>
-      <section className="home-split" aria-labelledby="hero-titre">
-        <div className="home-split__left">
-          <div className="hero-monument">
-            <span className="hero-monument__wordmark">{brand.nom}</span>
-            <EmblemeTeteSign className="hero-monument__emblem" />
+      <section className="home-hero" aria-labelledby="hero-titre">
+        <div className="home-hero__ink">
+          <div className="home-hero__brand-row">
+            <span className="home-hero__wordmark">{brand.nom}</span>
+            <EmblemeTeteSign className="home-hero__emblem" />
           </div>
 
-          <div className="hero-body">
-            <p className="mono hero-body__repere">{homeCopy.hero.repere}</p>
-            <h1 id="hero-titre" className="hero-body__title">
+          <div className="home-hero__content">
+            <p className="mono eyebrow--on-ink">{homeCopy.hero.repere}</p>
+            <h1 id="hero-titre" className="home-hero__title">
               {homeCopy.hero.titre}
             </h1>
-            <p className="hero-body__chapo">{homeCopy.hero.chapo}</p>
-            <div className="hero-body__actions">
-              <Link to="/collection" className="btn btn--primary-on-ink">
+            <p className="home-hero__chapo">{homeCopy.hero.chapo}</p>
+            <div className="home-hero__actions">
+              <TransitionLink to="/collection" className="btn btn--primary-on-ink">
                 <span>{homeCopy.hero.lienPrincipal}</span>
                 <SuivantIcon className="icon" />
-              </Link>
-              <Link to="/#alerte-sortie" className="btn btn--ghost-on-ink">
+              </TransitionLink>
+              <TransitionLink to="/#alerte-sortie" className="btn btn--ghost-on-ink">
                 {alertActionLabel}
-              </Link>
+              </TransitionLink>
             </div>
-          </div>
-
-          <div className="hero-foot mono">
-            <span>{collectionPrises01.titre}</span>
-            <span>01 — 02</span>
           </div>
         </div>
 
-        <div className="home-split__right">
-          <div className="feed-block">
-            <div className="feed-block__head mono">
-              <span>00 · SILHOUETTE</span>
-              <span>{brand.nom}</span>
-            </div>
-            <figure className="feed-silhouette">
-              <div className="feed-silhouette__stage">
-                <img
-                  src={silhouette.src}
-                  alt={silhouette.alt}
-                  width={silhouette.width}
-                  height={silhouette.height}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="feed-silhouette__img"
-                />
-              </div>
-              <figcaption className="mono" style={{ color: 'var(--graphite)' }}>
-                {homeCopy.personnageApercu.titre}
-              </figcaption>
-            </figure>
+        <div className="home-hero__visual">
+          <div className="home-hero__silhouette">
+            <img
+              src={silhouette.src}
+              alt={silhouette.alt}
+              width={silhouette.width}
+              height={silhouette.height}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
+        </div>
+      </section>
 
-          <div className="feed-block" aria-label={collectionPrises01.titre}>
-            <div className="feed-block__head mono">
-              <span>{collectionPrises01.titre}</span>
-              <span>{collectionPrises01.statutLibelle}</span>
-            </div>
-            <div className="home-pieces">
-              {pieces.map((piece) => (
-                <PieceCard key={piece.slug} piece={piece} />
-              ))}
-            </div>
+      <section
+        className="home-pieces-band"
+        aria-label={collectionPrises01.titre}
+      >
+        <div className="container">
+          <div className="pieces-showcase">
+            {pieces.map((piece, idx) => (
+              <Reveal key={piece.slug} delay={idx * 100}>
+                <PieceCard piece={piece} />
+              </Reveal>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="feed-block" aria-labelledby="accueil-personnage-titre">
-            <div className="feed-block__head mono">
-              <span>{homeCopy.personnageApercu.repere}</span>
-              <span>03 · DÉTAIL</span>
-            </div>
-            <div className="feed-detail">
+      <section
+        className="editorial-band"
+        aria-labelledby="accueil-personnage-titre"
+      >
+        <div className="container">
+          <Reveal>
+            <div className="editorial-row">
               <DetailFrame
                 media={barrette}
                 caption={homeCopy.personnageApercu.legendePortrait}
               />
-              <div className="feed-detail__copy">
-                <h2 id="accueil-personnage-titre" className="section__title">
+
+              <div className="editorial-copy">
+                <p className="mono eyebrow">{homeCopy.personnageApercu.repere}</p>
+                <h2 id="accueil-personnage-titre" className="editorial-title">
                   {homeCopy.personnageApercu.titre}
                 </h2>
-                <Link to="/personnage" className="text-action">
+                <TransitionLink to="/personnage" className="text-action">
                   <span>{homeCopy.personnageApercu.lien}</span>
                   <SuivantIcon className="icon" />
-                </Link>
+                </TransitionLink>
               </div>
             </div>
-          </div>
+          </Reveal>
+        </div>
+      </section>
 
-          <div className="feed-block" aria-labelledby="accueil-journal-titre">
-            <div className="feed-block__head mono">
-              <span>{homeCopy.journalApercu.repere}</span>
-              <span>04 · NOTE</span>
-            </div>
-            <div className="feed-journal">
-              <h2 id="accueil-journal-titre" className="section__title">
-                {homeCopy.journalApercu.titre}
-              </h2>
-              <p className="feed-journal__text">{homeCopy.journalApercu.texte}</p>
-              <div className="feed-journal__stage">
+      <section
+        className="editorial-band"
+        aria-labelledby="accueil-journal-titre"
+      >
+        <div className="container">
+          <Reveal>
+            <div className="editorial-row">
+              <div className="editorial-copy">
+                <p className="mono eyebrow">{homeCopy.journalApercu.repere}</p>
+                <h2 id="accueil-journal-titre" className="editorial-title">
+                  {homeCopy.journalApercu.titre}
+                </h2>
+                <p className="editorial-text">{homeCopy.journalApercu.texte}</p>
+                <TransitionLink to="/journal" className="text-action">
+                  <span>{homeCopy.journalApercu.lien}</span>
+                  <SuivantIcon className="icon" />
+                </TransitionLink>
+              </div>
+
+              <div className="editorial-photo">
                 <img
                   src={journalProfil.src}
                   alt={journalProfil.alt}
@@ -135,17 +138,10 @@ export function HomePage() {
                   height={journalProfil.height}
                   loading="lazy"
                   decoding="async"
-                  className="feed-journal__img"
                 />
               </div>
-              <div>
-                <Link to="/journal" className="text-action">
-                  <span>{homeCopy.journalApercu.lien}</span>
-                  <SuivantIcon className="icon" />
-                </Link>
-              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

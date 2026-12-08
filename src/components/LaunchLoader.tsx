@@ -8,9 +8,8 @@ interface LaunchLoaderProps {
 }
 
 /**
- * Rideau de chargement d'ouverture inspiré de hassenarkab.com :
- * fond encre plein écran, emblème + filet + logotype EN PRISE centrés,
- * barre de progression monospace et relevé vertical du rideau.
+ * Rideau d'ouverture au logo EN PRISE (style hassenarkab.com).
+ * Ne verrouille le scroll que pendant la phase active et le libère systématiquement à la sortie.
  */
 export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
   const [progress, setProgress] = useState(0);
@@ -24,28 +23,40 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
     return 'loading';
   });
 
+  // Verrouillage strictement lié à la phase de chargement
   useEffect(() => {
-    if (phase === 'done') {
-      onComplete?.();
+    if (phase === 'loading') {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      };
+    }
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    return undefined;
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== 'loading') {
+      if (phase === 'done') {
+        onComplete?.();
+      }
       return;
     }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     let rafId = 0;
     let exitTimer = 0;
     let doneTimer = 0;
-    const duration = 1050;
+    const duration = 950;
     const startTime = performance.now();
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const ratio = Math.min(1, elapsed / duration);
-      // Courbe fluide rapide puis précision finale à 100%
       const eased = 1 - Math.pow(1 - ratio, 3);
-      const nextValue = Math.round(eased * 100);
-      setProgress(nextValue);
+      setProgress(Math.round(eased * 100));
 
       if (ratio < 1) {
         rafId = requestAnimationFrame(tick);
@@ -56,7 +67,7 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
             setPhase('done');
             onComplete?.();
           }, 560);
-        }, 140);
+        }, 110);
       }
     };
 
@@ -66,9 +77,8 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
       cancelAnimationFrame(rafId);
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
-      document.body.style.overflow = previousOverflow;
     };
-  }, []);
+  }, [phase, onComplete]);
 
   if (phase === 'done') {
     return null;

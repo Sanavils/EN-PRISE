@@ -90,24 +90,27 @@ export function AlertSection() {
   return (
     <section
       id="alerte-sortie"
-      className="section section--ink alert-section"
+      className="alert-section"
       aria-labelledby="alerte-sortie-titre"
     >
       <div className="container">
         <div className="alert-grid">
           <div className="alert-copy">
-            <p className="mono section__eyebrow">{collectionPrises01.repere}</p>
-            <h2 id="alerte-sortie-titre" className="section__title">
+            <p className="mono eyebrow--on-ink">{collectionPrises01.repere}</p>
+            <h2 id="alerte-sortie-titre" className="alert-title">
               {alerteCopy.titre}
             </h2>
-            <p className="section__lead">{alerteCopy.invitation}</p>
+            <p className="alert-lead">{alerteCopy.invitation}</p>
           </div>
 
           <div className="alert-panel">
             {!configured ? (
               <div className="alert-notice" role="status">
                 <p className="mono alert-notice__status">
-                  <BarretteSign className="detail-frame__barrette" />
+                  <BarretteSign
+                    className="detail-frame__barrette"
+                    style={{ color: 'var(--craie)' }}
+                  />
                   <span>{collectionPrises01.statutLibelle}</span>
                 </p>
                 <p className="alert-notice__text">{alerteCopy.indisponible}</p>
@@ -175,13 +178,17 @@ export function AlertSection() {
                   </p>
                 )}
 
-                <button
-                  type="submit"
-                  className="btn btn--primary-on-ink"
-                  disabled={state === 'submitting'}
-                >
-                  {state === 'submitting' ? alerteCopy.boutonEnvoi : alerteCopy.boutonActif}
-                </button>
+                <div>
+                  <button
+                    type="submit"
+                    className="btn btn--primary-on-ink"
+                    disabled={state === 'submitting'}
+                  >
+                    {state === 'submitting'
+                      ? alerteCopy.boutonEnvoi
+                      : alerteCopy.boutonActif}
+                  </button>
+                </div>
               </form>
             )}
           </div>
