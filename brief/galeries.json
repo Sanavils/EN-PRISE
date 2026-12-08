@@ -1,0 +1,36 @@
+{
+  "en-suspens": [
+    {
+      "src": "/assets/en-suspens/face.webp",
+      "legende": "Vue de face",
+      "alt": "Le garçon se suspend au grand anneau, une clé à côté de lui."
+    },
+    {
+      "src": "/assets/en-suspens/dos.webp",
+      "legende": "Trois quarts dos",
+      "alt": "La vue arrière révèle la veste courte et la jambe repliée sous le porte-clés."
+    },
+    {
+      "src": "/assets/en-suspens/prise.webp",
+      "legende": "La prise de main",
+      "alt": "Détail des deux mains accrochées à l’anneau au-dessus de la frange."
+    }
+  ],
+  "a-lepaule": [
+    {
+      "src": "/assets/a-lepaule/face.webp",
+      "legende": "Vue de face",
+      "alt": "Assis au sol, le personnage serre le briquet argenté en diagonale contre son épaule."
+    },
+    {
+      "src": "/assets/a-lepaule/profil.webp",
+      "legende": "Vue de profil",
+      "alt": "De côté, la joue repose contre le capot et les mains entourent le briquet."
+    },
+    {
+      "src": "/assets/a-lepaule/prise.webp",
+      "legende": "Le point d’appui",
+      "alt": "Détail du briquet en métal brossé entre les mains et le genou relevé."
+    }
+  ]
+}

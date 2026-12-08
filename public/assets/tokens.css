@@ -1,0 +1,10 @@
+:root {
+  --encre: #101010;
+  --craie: #F2F1EE;
+  --graphite: #383838;
+  --argent: #BFC3C7;
+  --filet: 1px solid currentColor;
+  --angle: 0px;
+  --typo: "Instrument Sans", Arial, sans-serif;
+  --references: "IBM Plex Mono", monospace;
+}
