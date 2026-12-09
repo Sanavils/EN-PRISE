@@ -89,7 +89,8 @@ export function Layout() {
             className="brand-wordmark"
             aria-label="EN PRISE — Accueil"
           >
-            {brand.nom}
+            <EmblemeTeteSign className="brand-wordmark__emblem" />
+            <span>{brand.nom}</span>
           </TransitionLink>
 
           <nav className="site-nav" aria-label="Navigation principale">
@@ -135,7 +136,8 @@ export function Layout() {
               aria-label="EN PRISE — Accueil"
               onClick={() => setMenuOpen(false)}
             >
-              {brand.nom}
+              <EmblemeTeteSign className="brand-wordmark__emblem" />
+              <span>{brand.nom}</span>
             </TransitionLink>
             <button
               ref={closeButtonRef}
