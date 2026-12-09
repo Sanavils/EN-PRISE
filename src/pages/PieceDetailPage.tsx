@@ -13,10 +13,12 @@ export function PieceDetailPage() {
   const otherPiece = piece ? getPieceBySlug(piece.autrePieceSlug) : undefined;
 
   usePageMeta({
-    title: piece?.seoTitle ?? 'Page introuvable | EN PRISE',
+    title: piece?.seoTitle ?? 'Page introuvable — EN PRISE',
     description:
-      piece?.seoDescription ?? editionChapitreI.paragraphesOuverture[0],
+      piece?.seoDescription ?? editionChapitreI.paragraphesIntroduction[0],
     path: piece ? `/pieces/${piece.slug}` : '/pieces',
+    image: piece?.galerie[0]?.src,
+    imageAlt: piece?.galerie[0]?.alt,
   });
 
   if (!piece) {
@@ -29,8 +31,12 @@ export function PieceDetailPage() {
         <div className="monolith-product">
           <div className="monolith-product__info">
             <header className="monolith-info__head">
-              <p className="mono monolith-info__series">{piece.legendeSerie}</p>
+              <div className="monolith-info__meta-row mono">
+                <span>{piece.code}</span>
+                <span>{piece.personnageChapitre}</span>
+              </div>
               <h1 className="monolith-info__title">{piece.nom}</h1>
+              <p className="mono monolith-info__status">{piece.statutLibelle}</p>
             </header>
 
             <p className="monolith-info__text">{piece.texte}</p>
@@ -46,12 +52,12 @@ export function PieceDetailPage() {
             {otherPiece && (
               <div className="monolith-info__next">
                 <span className="mono monolith-info__next-label">
-                  {otherPiece.legendeSerie}
+                  {piece.autrePieceCode}
                 </span>
                 <TransitionLink
                   to={`/pieces/${otherPiece.slug}`}
                   className="text-link"
-                  aria-label={`${otherPiece.nom} — ${otherPiece.fonctionAccessible}`}
+                  aria-label={`${otherPiece.code} ${otherPiece.nom} — ${otherPiece.fonctionAccessible}`}
                 >
                   {piece.autrePieceNom}
                 </TransitionLink>
@@ -59,7 +65,10 @@ export function PieceDetailPage() {
             )}
 
             <div className="monolith-info__edition-back">
-              <TransitionLink to={piece.editionRoute} className="mono edition-back-link">
+              <TransitionLink
+                to={piece.editionRoute}
+                className="mono edition-back-link"
+              >
                 ← {piece.editionTitre}
               </TransitionLink>
             </div>

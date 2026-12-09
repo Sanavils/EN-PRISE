@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { brand, coverCopy } from '../data/brand';
+import { brand } from '../data/brand';
 import { BarretteSign, EmblemeTeteSign } from './Icons';
 
 interface LaunchLoaderProps {
@@ -7,8 +7,9 @@ interface LaunchLoaderProps {
 }
 
 /**
- * Écran de chargement d'ouverture au logo EN PRISE (style hassenarkab.com).
- * Verrouille le scroll uniquement pendant la phase active et le libère dès la sortie.
+ * Rideau d'ouverture minimaliste EN PRISE.
+ * Les effets des phases `loading` et `exiting` sont strictement séparés
+ * afin que le timer de fin ne soit jamais annulé lors de la transition.
  */
 export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
   const [progress, setProgress] = useState(0);
@@ -22,6 +23,7 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
     return 'loading';
   });
 
+  // Verrouillage du scroll strictement limité à la phase `loading`
   useEffect(() => {
     if (phase === 'loading') {
       document.documentElement.style.overflow = 'hidden';
@@ -36,18 +38,13 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
     return undefined;
   }, [phase]);
 
+  // Phase 1 : progression 0 -> 100 % puis passage à `exiting`
   useEffect(() => {
-    if (phase !== 'loading') {
-      if (phase === 'done') {
-        onComplete?.();
-      }
-      return;
-    }
+    if (phase !== 'loading') return undefined;
 
     let rafId = 0;
     let exitTimer = 0;
-    let doneTimer = 0;
-    const duration = 950;
+    const duration = 900;
     const startTime = performance.now();
 
     const tick = (now: number) => {
@@ -61,11 +58,7 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
       } else {
         exitTimer = window.setTimeout(() => {
           setPhase('exiting');
-          doneTimer = window.setTimeout(() => {
-            setPhase('done');
-            onComplete?.();
-          }, 560);
-        }, 110);
+        }, 100);
       }
     };
 
@@ -74,8 +67,27 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
     return () => {
       cancelAnimationFrame(rafId);
       window.clearTimeout(exitTimer);
+    };
+  }, [phase]);
+
+  // Phase 2 : sortie du rideau puis démontage complet (`done`)
+  useEffect(() => {
+    if (phase !== 'exiting') return undefined;
+
+    const doneTimer = window.setTimeout(() => {
+      setPhase('done');
+    }, 580);
+
+    return () => {
       window.clearTimeout(doneTimer);
     };
+  }, [phase]);
+
+  // Notification une fois totalement démonté
+  useEffect(() => {
+    if (phase === 'done') {
+      onComplete?.();
+    }
   }, [phase, onComplete]);
 
   if (phase === 'done') {
@@ -95,9 +107,7 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
           <span className="launch-loader__divider" aria-hidden="true" />
           <div className="launch-loader__brand-col">
             <span className="launch-loader__wordmark">{brand.nom}</span>
-            <span className="launch-loader__subtitle mono">
-              {coverCopy.titre}
-            </span>
+            <span className="launch-loader__subtitle">{brand.signature}</span>
           </div>
         </div>
 
@@ -105,7 +115,7 @@ export function LaunchLoader({ onComplete }: LaunchLoaderProps) {
           <div className="launch-loader__meta mono">
             <span className="launch-loader__tag">
               <BarretteSign className="launch-loader__barrette" />
-              <span>{coverCopy.legende}</span>
+              <span>{brand.nom}</span>
             </span>
             <span className="launch-loader__percent">
               {String(progress).padStart(2, '0')}%

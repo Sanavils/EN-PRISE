@@ -1,15 +1,17 @@
 import { seoDefaults } from '../data/brand';
-import { confidentialiteData } from '../data/legal';
+import { getConfidentialiteData } from '../data/legal';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function ConfidentialitePage() {
+  const data = getConfidentialiteData();
+
   usePageMeta({
     title: seoDefaults.confidentialiteTitre,
-    description: confidentialiteData.intro,
+    description: data.intro,
     path: '/confidentialite',
   });
 
-  const { responsableSlot } = confidentialiteData;
+  const { responsableSlot } = data;
 
   return (
     <>
@@ -17,9 +19,9 @@ export function ConfidentialitePage() {
         <div className="container">
           <div className="page-intro__inner">
             <h1 id="confidentialite-titre" className="page-intro__title">
-              {confidentialiteData.titre}
+              {data.titre}
             </h1>
-            <p className="page-intro__lead">{confidentialiteData.intro}</p>
+            <p className="page-intro__lead">{data.intro}</p>
           </div>
         </div>
       </section>
@@ -27,7 +29,7 @@ export function ConfidentialitePage() {
       <section>
         <div className="container">
           <dl className="legal-list">
-            {confidentialiteData.sections.map((section) => (
+            {data.sections.map((section) => (
               <div key={section.titre} className="legal-row">
                 <dt className="mono legal-row__label">{section.titre}</dt>
                 <dd className="legal-row__value">{section.texte}</dd>

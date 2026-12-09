@@ -5,8 +5,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 export function MentionsLegalesPage() {
   usePageMeta({
     title: seoDefaults.mentionsTitre,
-    description:
-      'Emplacements légaux configurables du site EN PRISE.',
+    description: 'Informations légales du studio EN PRISE.',
     path: '/mentions-legales',
   });
 
@@ -19,7 +18,7 @@ export function MentionsLegalesPage() {
               Mentions légales
             </h1>
             <p className="page-intro__lead">
-              Emplacements préparés avant mise en production. Aucune coordonnée fictive n’est publiée.
+              Les informations légales complètes seront publiées avant l’ouverture commerciale des éditions.
             </p>
           </div>
         </div>

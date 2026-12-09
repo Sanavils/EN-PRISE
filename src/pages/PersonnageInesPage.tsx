@@ -1,27 +1,27 @@
 import { EmblemeTeteSign } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
 import { TransitionLink } from '../context/TransitionContext';
-import { coverInesCopy, seoDefaults, uiLabels } from '../data/brand';
+import { seoDefaults } from '../data/brand';
 import { portraitInesData } from '../data/editorial';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function PersonnageInesPage() {
+  const { media } = portraitInesData;
+
   usePageMeta({
     title: seoDefaults.portraitInesTitre,
     description: seoDefaults.portraitInesDescription,
     path: '/personnages/ines',
+    image: media.campagne.src,
+    imageAlt: media.campagne.alt,
   });
-
-  const { media } = portraitInesData;
 
   return (
     <>
       <section className="page-intro" aria-labelledby="portrait-ines-titre">
         <div className="container">
           <div className="page-intro__inner">
-            <p className="mono" style={{ color: 'var(--graphite)' }}>
-              {portraitInesData.legende}
-            </p>
+            <p className="mono page-intro__label">{portraitInesData.label}</p>
             <h1 id="portrait-ines-titre" className="page-intro__title">
               {portraitInesData.titre}
             </h1>
@@ -46,17 +46,26 @@ export function PersonnageInesPage() {
             </figure>
 
             <div className="portrait-body">
-              <p className="portrait-body__text">{portraitInesData.texte}</p>
+              <div className="portrait-body__paragraphs">
+                {portraitInesData.paragraphes.map((paragraph) => (
+                  <p key={paragraph} className="portrait-body__text">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
 
               <div className="edition-header__links">
                 <TransitionLink
-                  to="/editions/la-quatrieme-vue"
+                  to={portraitInesData.lienEdition.to}
                   className="text-link"
                 >
-                  {coverInesCopy.lien}
+                  {portraitInesData.lienEdition.label}
                 </TransitionLink>
-                <TransitionLink to="/personnage" className="text-link">
-                  {uiLabels.portraitNaelLien}
+                <TransitionLink
+                  to={portraitInesData.lienSecondaire.to}
+                  className="text-link"
+                >
+                  {portraitInesData.lienSecondaire.label}
                 </TransitionLink>
               </div>
             </div>
@@ -70,12 +79,18 @@ export function PersonnageInesPage() {
             <div className="colophon-grid">
               <EmblemeTeteSign className="colophon-emblem" />
               <div className="colophon-copy">
-                <p className="colophon-copy__lead">
-                  {portraitInesData.presentationCourte}
-                </p>
-                <p className="colophon-copy__text">
-                  {portraitInesData.texteStudio}
-                </p>
+                {portraitInesData.colophonParagraphes.map((paragraph, idx) => (
+                  <p
+                    key={paragraph}
+                    className={
+                      idx === 0
+                        ? 'colophon-copy__lead'
+                        : 'colophon-copy__text'
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             </div>
           </Reveal>

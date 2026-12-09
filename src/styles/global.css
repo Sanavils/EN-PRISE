@@ -1,5 +1,5 @@
-/* EN PRISE — Naël, Les heures creuses
-   Minimalisme photographique : Terminal 27 × Cathy Dollé × Monolith Index
+/* EN PRISE — Ce qui demeure.
+   Direction artistique : brutalisme minimaliste, galerie de design indépendante
    Encre #101010 · Craie #F2F1EE · Graphite #383838 · Argent #BFC3C7 */
 
 :root {
@@ -76,7 +76,7 @@ ol {
 }
 
 /* =========================================================
-   ÉCRAN DE CHARGEMENT D'OUVERTURE (logo EN PRISE)
+   ÉCRAN DE CHARGEMENT D'OUVERTURE (EN PRISE — Ce qui demeure.)
    ========================================================= */
 .launch-loader {
   position: fixed;
@@ -132,7 +132,7 @@ ol {
 .launch-loader__brand-col {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
 .launch-loader__wordmark {
@@ -145,7 +145,9 @@ ol {
 }
 
 .launch-loader__subtitle {
+  font-size: 0.875rem;
   color: var(--argent);
+  letter-spacing: 0.01em;
 }
 
 .launch-loader__progress {
@@ -205,7 +207,7 @@ ol {
 }
 
 /* =========================================================
-   TRANSITIONS DE ROUTES & RÉVÉLATIONS DOUCES
+   TRANSITIONS DE ROUTES & RÉVÉLATIONS SOBRES
    ========================================================= */
 .route-veil {
   position: fixed;
@@ -294,7 +296,7 @@ ol {
 }
 
 /* =========================================================
-   SHELL & HEADER 56PX INTÉGRÉ (mot-symbole seul, Éditions · Carnet)
+   SHELL & HEADER 56PX INTÉGRÉ (EN PRISE — Éditions — Carnet)
    ========================================================= */
 .site-shell {
   min-height: 100svh;
@@ -317,22 +319,17 @@ ol {
   top: 0;
   z-index: 60;
   height: 56px;
-  background-color: rgba(242, 241, 238, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--craie);
   color: var(--encre);
   border-bottom: 1px solid var(--filet-doux);
 }
 
-/* Sur la couverture (/), header intégré directement sur le visuel bord à bord */
 .site-header--overlay {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   background-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   color: var(--craie);
   border-bottom-color: transparent;
 }
@@ -375,7 +372,7 @@ ol {
 .site-nav {
   display: none;
   align-items: center;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .site-nav__link {
@@ -423,7 +420,7 @@ ol {
   opacity: 0.7;
 }
 
-/* Menu mobile */
+/* Menu mobile équilibré (2 éditions, 2 portraits, Carnet, Contact) */
 .mobile-drawer {
   position: fixed;
   inset: 0;
@@ -433,11 +430,13 @@ ol {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow-y: auto;
   animation: pageEnter 240ms var(--ease-expo) both;
 }
 
 .mobile-drawer__top {
   height: 56px;
+  flex-shrink: 0;
   padding: 0 1.25rem;
   display: flex;
   align-items: center;
@@ -448,18 +447,30 @@ ol {
 .mobile-drawer__nav {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 1.25rem;
+  gap: 2rem;
+  padding: 1.75rem 1.25rem;
+}
+
+.mobile-drawer__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer__group-label {
+  color: var(--graphite);
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
 }
 
 .mobile-drawer__link {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: 1.1rem 0;
+  padding: 0.9rem 0;
   border-bottom: 1px solid var(--filet-doux);
-  font-size: 1.35rem;
+  font-size: 1.1875rem;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   transition: transform 260ms var(--ease-expo), opacity 200ms ease;
 }
 
@@ -470,11 +481,17 @@ ol {
 
 .mobile-drawer__foot {
   padding: 1.25rem;
+  flex-shrink: 0;
   border-top: 1px solid var(--filet-doux);
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--graphite);
+}
+
+.mobile-drawer__signature {
+  font-size: 0.875rem;
+  color: var(--encre);
 }
 
 /* =========================================================
@@ -506,10 +523,6 @@ ol {
 .text-link:hover::after {
   transform: scaleX(0.35);
   transform-origin: left center;
-}
-
-.text-link:hover .icon {
-  transform: translateX(4px);
 }
 
 .btn {
@@ -570,7 +583,7 @@ ol {
 }
 
 /* =========================================================
-   COUVERTURE — PHOTOGRAPHIE BORD À BORD EN UN SEUL PLAN
+   COUVERTURES PLEIN ÉCRAN (Accueil vidéo & Pages Édition)
    ========================================================= */
 .cover {
   position: relative;
@@ -587,7 +600,7 @@ ol {
   flex: 1;
   min-height: 420px;
   overflow: hidden;
-  background-color: #6b6b6b;
+  background-color: var(--encre);
 }
 
 .cover__media--video {
@@ -616,27 +629,22 @@ ol {
   object-position: 50% 15%;
 }
 
-/* Voile localisé uniquement sous la barre du haut (lisibilité du header) */
+/* Contraste local sous le header overlay et la zone bas-gauche */
 .cover__top-scrim {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 112px;
-  background: linear-gradient(
-    to bottom,
-    rgba(16, 16, 16, 0.42) 0%,
-    rgba(16, 16, 16, 0.14) 55%,
-    transparent 100%
-  );
+  height: 104px;
+  background-color: rgba(16, 16, 16, 0.24);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
   pointer-events: none;
 }
 
-/* Voile localisé bas-gauche (activé sur desktop là où se pose le texte) */
 .cover__bottom-scrim {
   display: none;
   pointer-events: none;
 }
 
-/* Mobile : légende, titre et lien sur fond craie juste sous la photo */
 .cover__content {
   padding: 1.75rem 1.25rem 2.75rem;
   color: var(--encre);
@@ -654,10 +662,11 @@ ol {
 
 .cover__legend {
   color: var(--graphite);
+  text-transform: uppercase;
 }
 
 .cover__title {
-  font-size: clamp(2.15rem, 6vw, 4.5rem);
+  font-size: clamp(2.15rem, 5.8vw, 4.5rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.03em;
@@ -668,22 +677,319 @@ ol {
 }
 
 /* =========================================================
-   ÉDITION — GRILLE 12 COLONNES ASYMÉTRIQUE (5 COL + 1 GAP + 6 COL DÉCALÉES)
+   ACCUEIL — PRÉSENTATION DES DEUX ÉDITIONS (ASYMÉTRIE GALERIE)
    ========================================================= */
-.edition-section {
-  padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 8rem);
-  background-color: var(--craie);
+.home-editions {
+  padding: clamp(4.5rem, 9vw, 8.5rem) 0 clamp(4rem, 8vw, 7.5rem);
 }
 
-.edition-section--bordered {
+.section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--filet-doux);
+}
+
+.section-bar__label {
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
+.home-editions__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.edition-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: end;
+}
+
+.edition-feature__media {
+  display: block;
+  overflow: hidden;
+  background-color: var(--encre);
+}
+
+.edition-feature__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 720ms var(--ease-expo);
+  will-change: transform;
+}
+
+.edition-feature__media:hover .edition-feature__img {
+  transform: scale(1.025);
+}
+
+.edition-feature__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.edition-feature__meta {
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
+.edition-feature__title {
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+.edition-feature__title-link {
+  transition: opacity 220ms ease;
+}
+
+.edition-feature__title-link:hover {
+  opacity: 0.68;
+}
+
+.edition-feature__quote {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--graphite);
+  max-width: 38ch;
+}
+
+.edition-feature__foot {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+.edition-feature__status {
+  color: var(--graphite);
+}
+
+/* =========================================================
+   ACCUEIL — SECTION MANIFESTE (ESPACE NÉGATIF & RETENUE)
+   ========================================================= */
+.manifesto-section {
+  padding: clamp(5rem, 11vw, 9.5rem) 0;
   border-top: 1px solid var(--filet-doux);
+}
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.manifesto-mark {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.manifesto-emblem {
+  width: 40px;
+  height: 37px;
+  color: var(--encre);
+  flex-shrink: 0;
+}
+
+.manifesto-signature {
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
+.manifesto-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  max-width: 50ch;
+}
+
+.manifesto-line {
+  font-size: clamp(1.125rem, 1.9vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--graphite);
+  letter-spacing: -0.012em;
+}
+
+.manifesto-line--emphasis {
+  color: var(--encre);
+  font-weight: 500;
+}
+
+/* =========================================================
+   ACCUEIL — SECTION CARNET (PHOTO DUO NAËL & INÈS)
+   ========================================================= */
+.home-carnet {
+  padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(5rem, 10vw, 9rem);
+  border-top: 1px solid var(--filet-doux);
+}
+
+.home-carnet__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: end;
+}
+
+.home-carnet__media {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--encre);
+}
+
+.home-carnet__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 720ms var(--ease-expo);
+}
+
+.home-carnet__media:hover .home-carnet__img {
+  transform: scale(1.028);
+}
+
+.home-carnet__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 40ch;
+}
+
+.home-carnet__label {
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
+.home-carnet__title {
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.home-carnet__text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--graphite);
+}
+
+/* =========================================================
+   PAGE INDEX DES ÉDITIONS (/collection)
+   ========================================================= */
+.editions-catalog {
+  padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(5rem, 9vw, 8.5rem);
+}
+
+.editions-catalog__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4.5rem;
+}
+
+.catalog-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.catalog-entry__media {
+  display: block;
+  overflow: hidden;
+  background-color: var(--encre);
+}
+
+.catalog-entry__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 720ms var(--ease-expo);
+}
+
+.catalog-entry__media:hover .catalog-entry__img {
+  transform: scale(1.025);
+}
+
+.catalog-entry__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--filet-doux);
+}
+
+.catalog-entry__meta {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
+.catalog-entry__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.catalog-entry__excerpt {
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--graphite);
+  max-width: 42ch;
+}
+
+.catalog-entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1.75rem;
+  padding-top: 0.35rem;
+}
+
+.catalog-entry__portrait-link {
+  color: var(--graphite);
+  transition: color 200ms ease;
+}
+
+.catalog-entry__portrait-link:hover {
+  color: var(--encre);
+}
+
+/* =========================================================
+   PAGES ÉDITION (/editions/les-heures-creuses & /editions/la-quatrieme-vue)
+   ========================================================= */
+.edition-section {
+  padding: clamp(4rem, 8vw, 7.5rem) 0 clamp(4.5rem, 9vw, 8rem);
+  background-color: var(--craie);
 }
 
 .edition-header {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-bottom: clamp(3rem, 7vw, 6rem);
+  gap: 1.75rem;
+  margin-bottom: clamp(3.5rem, 7vw, 6.5rem);
 }
 
 .edition-header__main {
@@ -694,6 +1000,7 @@ ol {
 
 .edition-header__chapter {
   color: var(--graphite);
+  text-transform: uppercase;
 }
 
 .edition-header__title {
@@ -703,34 +1010,38 @@ ol {
   letter-spacing: -0.028em;
 }
 
+.edition-header__status {
+  color: var(--graphite);
+  margin-top: 0.35rem;
+}
+
 .edition-header__side {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.25rem;
+  gap: 1.15rem;
   max-width: 46ch;
 }
 
 .edition-header__text {
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--graphite);
 }
 
 .edition-header__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  padding-top: 0.25rem;
+  gap: 1.75rem;
+  padding-top: 0.45rem;
 }
 
 .edition-grid {
   display: grid;
   grid-template-columns: 1fr;
-  row-gap: 3.75rem;
+  row-gap: 4rem;
 }
 
-/* Figure entière cliquable, zéro voile gris au repos */
 .study-link {
   display: block;
   color: var(--encre);
@@ -802,7 +1113,6 @@ ol {
   transform: scaleX(1);
 }
 
-/* Inscription conditionnelle (rendue uniquement si un service est configuré) */
 .edition-inscription {
   margin-top: clamp(3.5rem, 7vw, 6rem);
   padding-top: 2.5rem;
@@ -816,124 +1126,15 @@ ol {
   margin-bottom: 1.15rem;
 }
 
-/* Index Éditions (deux chapitres : Naël & Inès) */
-.editions-index-section {
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
-  border-top: 1px solid var(--filet-doux);
-}
-
-.editions-index-section--top {
-  border-top: none;
-}
-
-.editions-index-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.editions-index__label {
-  color: var(--graphite);
-  text-transform: uppercase;
-}
-
-.editions-index-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-}
-
-.chapter-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.chapter-card__media {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background-color: var(--craie);
-}
-
-.chapter-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% 18%;
-  transition: transform 680ms var(--ease-expo);
-}
-
-.chapter-card:hover .chapter-card__img {
-  transform: scale(1.03);
-}
-
-.chapter-card__meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--filet-doux);
-  transition: border-color 260ms ease;
-}
-
-.chapter-card:hover .chapter-card__meta {
-  border-top-color: var(--encre);
-}
-
-.chapter-card__title {
-  font-size: 1.15rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-
-.chapter-card__ref {
-  color: var(--graphite);
-}
-
-/* Index compact sur /collection */
-.editions-summary {
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--filet-doux);
-}
-
-.editions-summary__row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.45rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--filet-doux);
-  align-items: baseline;
-}
-
-.editions-summary__chapter {
-  color: var(--graphite);
-}
-
-.editions-summary__title {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  transition: opacity 200ms ease;
-}
-
-.editions-summary__title:hover {
-  opacity: 0.65;
-}
-
-/* Passerelle bas de chapitre II */
 .chapter-bridge-section {
-  padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(4.5rem, 8vw, 6.5rem);
   border-top: 1px solid var(--filet-doux);
 }
 
 .chapter-bridge {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2.75rem;
 }
 
 .chapter-bridge__item {
@@ -945,69 +1146,20 @@ ol {
 
 .chapter-bridge__meta {
   color: var(--graphite);
+  text-transform: uppercase;
 }
 
 .chapter-bridge__title {
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 
 /* =========================================================
-   ENTRÉE ÉDITORIALE COMPACTE « LE PALIER » SUR L'ACCUEIL
-   ========================================================= */
-.carnet-teaser-section {
-  padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(4rem, 8vw, 6.5rem);
-  border-top: 1px solid var(--filet-doux);
-}
-
-.carnet-teaser {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: center;
-  max-width: 720px;
-}
-
-.carnet-teaser__media {
-  width: 100%;
-  max-width: 280px;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background-color: var(--encre);
-}
-
-.carnet-teaser__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 620ms var(--ease-expo);
-}
-
-.carnet-teaser:hover .carnet-teaser__img {
-  transform: scale(1.03);
-}
-
-.carnet-teaser__body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.carnet-teaser__title {
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-/* =========================================================
-   FICHES PRODUIT — NOM + VISUEL + NOTICE DÉPLIABLE + GALERIE
+   FICHES PRODUIT (EP–001..004)
    ========================================================= */
 .product-page {
-  padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 7rem);
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(4.5rem, 8vw, 7rem);
 }
 
 .monolith-product {
@@ -1030,10 +1182,14 @@ ol {
 .monolith-info__head {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
-.monolith-info__series {
+.monolith-info__meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   color: var(--graphite);
 }
 
@@ -1044,14 +1200,18 @@ ol {
   letter-spacing: -0.028em;
 }
 
+.monolith-info__status {
+  color: var(--graphite);
+  padding-top: 0.15rem;
+}
+
 .monolith-info__text {
   font-size: 0.96875rem;
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--graphite);
   max-width: 38ch;
 }
 
-/* Disclosure « Notice » révélant les détails techniques */
 .notice-disclosure {
   border-top: 1px solid var(--filet-doux);
   border-bottom: 1px solid var(--filet-doux);
@@ -1346,10 +1506,10 @@ ol {
 }
 
 /* =========================================================
-   PAGES INTÉRIEURES (PORTRAIT, CARNET, CONTACT, LÉGAL, 404)
+   PAGES INTÉRIEURES (PORTRAITS, CARNET, CONTACT, LÉGAL, 404)
    ========================================================= */
 .page-intro {
-  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3.25rem);
+  padding: clamp(3.25rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3.5rem);
 }
 
 .page-intro__inner {
@@ -1359,8 +1519,13 @@ ol {
   max-width: 58ch;
 }
 
+.page-intro__label {
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
 .page-intro__title {
-  font-size: clamp(2.1rem, 4.5vw, 3.75rem);
+  font-size: clamp(2.15rem, 4.5vw, 3.85rem);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.03em;
@@ -1372,7 +1537,7 @@ ol {
   color: var(--graphite);
 }
 
-/* Portrait (/personnage) */
+/* Portraits (/personnage & /personnages/ines) */
 .portrait-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -1387,6 +1552,10 @@ ol {
   display: block;
 }
 
+.portrait-figure--tall {
+  max-width: 440px;
+}
+
 .portrait-body {
   display: flex;
   flex-direction: column;
@@ -1394,8 +1563,14 @@ ol {
   gap: 2.25rem;
 }
 
+.portrait-body__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
 .portrait-body__text {
-  font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+  font-size: clamp(1.0625rem, 1.75vw, 1.32rem);
   line-height: 1.65;
   max-width: 44ch;
 }
@@ -1411,7 +1586,7 @@ ol {
 }
 
 .colophon-section {
-  padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 7vw, 6rem);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(4rem, 7vw, 6rem);
   border-top: 1px solid var(--filet-doux);
 }
 
@@ -1423,22 +1598,22 @@ ol {
 }
 
 .colophon-emblem {
-  width: 44px;
-  height: 40px;
+  width: 42px;
+  height: 38px;
   color: var(--encre);
 }
 
 .colophon-copy {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
   max-width: 54ch;
 }
 
 .colophon-copy__lead {
   font-size: 1.0625rem;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .colophon-copy__text {
@@ -1447,18 +1622,56 @@ ol {
   color: var(--graphite);
 }
 
-.portrait-figure--tall {
-  max-width: 440px;
+/* Carnet (/journal) — Archives visuelles et narratives */
+.carnet-toc {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--filet-doux);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
 }
 
-/* Carnet (/journal) */
+.carnet-toc__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  transition: opacity 200ms ease;
+}
+
+.carnet-toc__item:hover {
+  opacity: 0.65;
+}
+
+.carnet-toc__num {
+  color: var(--graphite);
+}
+
+.carnet-toc__title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
 .carnet-entry {
   scroll-margin-top: 72px;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(4rem, 8vw, 6.5rem);
 }
 
-.carnet-entry--second {
-  padding-top: clamp(3.5rem, 7vw, 6rem);
+.carnet-entry--bordered {
   border-top: 1px solid var(--filet-doux);
+}
+
+.carnet-article {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.carnet-article__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
 }
 
 .carnet-entry__head {
@@ -1467,24 +1680,39 @@ ol {
   gap: 0.5rem;
 }
 
+.carnet-entry__meta {
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
 .carnet-entry__title {
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.8rem, 3.2vw, 2.85rem);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
 
-.carnet-article {
-  padding: 0 0 clamp(4rem, 8vw, 6.5rem);
+.carnet-article__paragraphs {
   display: flex;
   flex-direction: column;
-  gap: clamp(2.5rem, 6vw, 4.5rem);
+  gap: 1.15rem;
+  max-width: 52ch;
 }
 
 .carnet-article__note {
-  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-size: clamp(1.0625rem, 1.65vw, 1.28rem);
   line-height: 1.68;
-  max-width: 52ch;
+  color: var(--graphite);
+}
+
+.carnet-article__note--strong {
+  color: var(--encre);
+  font-weight: 500;
+}
+
+.carnet-entry__context {
+  color: var(--graphite);
+  padding-top: 0.5rem;
 }
 
 .carnet-figure {
@@ -1503,6 +1731,44 @@ ol {
   color: var(--graphite);
 }
 
+/* Galerie éditoriale asymétrique « Présences » */
+.presences-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.presences-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.presences-plate__frame {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--craie);
+}
+
+.presences-plate__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 720ms var(--ease-expo);
+}
+
+.presences-plate:hover .presences-plate__img {
+  transform: scale(1.022);
+}
+
+.presences-plate--detail .presences-plate__frame {
+  max-width: 280px;
+}
+
+.presences-plate__caption {
+  color: var(--graphite);
+}
+
 .carnet-foot {
   display: flex;
   flex-wrap: wrap;
@@ -1511,7 +1777,7 @@ ol {
   border-top: 1px solid var(--filet-doux);
 }
 
-/* Formulaires & Contact */
+/* Formulaires, Contact, Légal & 404 */
 .form-stack {
   display: flex;
   flex-direction: column;
@@ -1683,7 +1949,7 @@ ol {
     display: none;
   }
 
-  /* Couverture plein écran en un seul plan */
+  /* Couverture plein écran */
   .cover {
     display: block;
     min-height: 100svh;
@@ -1695,20 +1961,7 @@ ol {
     max-height: none;
   }
 
-  .cover__media--video {
-  background-color: var(--encre);
-}
-
-.cover__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 56% 42%;
-}
-
-.cover__img {
+  .cover__img {
     object-position: 60% 18%;
   }
 
@@ -1716,10 +1969,17 @@ ol {
     display: block;
     position: absolute;
     inset: 0;
-    background: radial-gradient(
+    background-color: rgba(16, 16, 16, 0.56);
+    mask-image: radial-gradient(
       ellipse 56% 52% at 0% 100%,
-      rgba(16, 16, 16, 0.58) 0%,
-      rgba(16, 16, 16, 0.24) 52%,
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 50%,
+      transparent 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 56% 52% at 0% 100%,
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 50%,
       transparent 100%
     );
   }
@@ -1739,7 +1999,78 @@ ol {
     opacity: 0.88;
   }
 
-  /* Édition : grille 12 colonnes (5 col + 1 intervalle + 6 col décalées) */
+  /* Accueil : 2 éditions en grille 12 colonnes asymétrique (7/4, puis 4/7) */
+  .edition-feature {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    align-items: end;
+  }
+
+  .edition-feature__media {
+    grid-column: 1 / span 7;
+  }
+
+  .edition-feature__body {
+    grid-column: 9 / span 4;
+  }
+
+  .edition-feature--reversed .edition-feature__body {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .edition-feature--reversed .edition-feature__media {
+    grid-column: 6 / span 7;
+    grid-row: 1;
+  }
+
+  /* Accueil : Manifeste asymétrique */
+  .manifesto-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .manifesto-mark {
+    grid-column: 1 / span 4;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .manifesto-body {
+    grid-column: 6 / span 6;
+  }
+
+  /* Accueil : Carnet asymétrique */
+  .home-carnet__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .home-carnet__media {
+    grid-column: 1 / span 5;
+  }
+
+  .home-carnet__body {
+    grid-column: 7 / span 5;
+  }
+
+  /* Index /collection : 2 grandes entrées décalées */
+  .editions-catalog__list {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .catalog-entry {
+    grid-column: 1 / span 5;
+  }
+
+  .catalog-entry--offset {
+    grid-column: 7 / span 6;
+    margin-top: clamp(4rem, 8vw, 7.5rem);
+  }
+
+  /* Pages Édition : grille 12 colonnes (5 col + 1 intervalle + 6 col décalées) */
   .edition-header {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 1.5rem;
@@ -1752,17 +2083,6 @@ ol {
 
   .edition-header__side {
     grid-column: 7 / span 6;
-  }
-
-  .editions-index-grid,
-  .chapter-bridge {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem;
-  }
-
-  .editions-summary__row {
-    grid-template-columns: 180px 1fr auto;
-    gap: 1.5rem;
   }
 
   .edition-grid {
@@ -1780,11 +2100,12 @@ ol {
     margin-top: clamp(4.5rem, 9vw, 8.5rem);
   }
 
-  .carnet-teaser {
-    grid-template-columns: 280px 1fr;
-    gap: 3rem;
+  .chapter-bridge--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
   }
 
+  /* Portraits */
   .portrait-layout {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 2rem;
@@ -1803,12 +2124,46 @@ ol {
     gap: 2rem;
   }
 
+  /* Carnet : en-tête et galerie Présences asymétrique */
+  .carnet-article__top {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .carnet-entry__head {
+    grid-column: 1 / span 4;
+  }
+
+  .carnet-article__paragraphs {
+    grid-column: 6 / span 6;
+  }
+
+  .presences-gallery {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 3.5rem;
+    align-items: start;
+  }
+
+  .presences-plate--feature {
+    grid-column: 1 / span 7;
+  }
+
+  .presences-plate--portrait {
+    grid-column: 9 / span 4;
+    margin-top: clamp(3rem, 7vw, 6.5rem);
+  }
+
+  .presences-plate--detail {
+    grid-column: 2 / span 4;
+  }
+
   .legal-row {
     grid-template-columns: 240px 1fr;
     gap: 2rem;
   }
 
-  /* Footer sur une seule rangée de ~64px */
+  /* Footer sur une seule rangée de 64px */
   .site-footer__inner {
     height: 64px;
     padding-top: 0;
@@ -1834,8 +2189,14 @@ ol {
     padding: 0 3rem 3.5rem;
   }
 
+  .edition-feature,
+  .manifesto-grid,
+  .home-carnet__grid,
+  .editions-catalog__list,
   .edition-header,
-  .edition-grid {
+  .edition-grid,
+  .carnet-article__top,
+  .presences-gallery {
     column-gap: 2rem;
   }
 

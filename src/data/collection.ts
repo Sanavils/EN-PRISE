@@ -12,14 +12,15 @@ export type EditionId = 'les-heures-creuses' | 'la-quatrieme-vue';
 export interface PieceData {
   slug: PieceSlug;
   editionId: EditionId;
-  numero: string;
-  reference: string;
+  code: string;
   nom: string;
-  legendeSerie: string;
+  personnageChapitre: string;
   texte: string;
+  statutLibelle: string;
   fonctionAccessible: string;
   notice: string;
   autrePieceSlug: PieceSlug;
+  autrePieceCode: string;
   autrePieceNom: string;
   editionRoute: string;
   editionTitre: string;
@@ -30,19 +31,28 @@ export interface PieceData {
 
 export interface EditionData {
   id: EditionId;
-  chapitre: string;
+  chapitreNumero: string;
+  labelCouverture: string;
   personnage: string;
-  legendeCouverture: string;
   titre: string;
+  extraitAccueil: string;
+  paragraphesIntroduction: string[];
   route: string;
-  portraitRoute: string;
-  portraitLabel: string;
-  paragraphesOuverture: string[];
   statut: ReleaseState;
+  statutLibelle: string;
   couvertureDesktop: MediaItem;
   couvertureMobile?: MediaItem;
+  portraitRoute: string;
+  portraitCta: string;
+  carnetAnchor: string;
+  carnetTitre: string;
+  voisinLabel: string;
+  voisinRoute: string;
+  voisinTitre: string;
   inscriptionTitre: string;
   inscriptionConfirmation: string;
+  seoTitle: string;
+  seoDescription: string;
   pieces: PieceData[];
 }
 
@@ -50,41 +60,43 @@ export const piecesChapitreI: PieceData[] = [
   {
     slug: 'en-suspens',
     editionId: 'les-heures-creuses',
-    numero: '01',
-    reference: '01 / En suspens',
+    code: 'EP–001',
     nom: 'En suspens',
-    legendeSerie: 'Naël, étude I',
+    personnageChapitre: 'Naël · Chapitre I',
     texte:
-      'En bas, une porte se referme. La clé oscille encore. Naël a gardé un genou levé, comme si le sol pouvait attendre.',
+      'Retenu entre deux mouvements, Naël semble avoir trouvé un équilibre dans l’instant même où tout pourrait basculer. Une forme suspendue, presque immobile, qui laisse au temps la possibilité de reprendre son cours.',
+    statutLibelle: 'Parution à venir',
     fonctionAccessible: 'Porte-clés',
-    notice: 'Porte-clés · Chapitre I · Parution à venir',
+    notice: 'Porte-clés · Chapitre I',
     autrePieceSlug: 'a-lepaule',
+    autrePieceCode: 'EP–002',
     autrePieceNom: 'À l’épaule',
-    editionRoute: '/collection',
+    editionRoute: '/editions/les-heures-creuses',
     editionTitre: 'Les heures creuses',
-    seoTitle: 'En suspens — Porte-clés Naël | EN PRISE',
+    seoTitle: 'EP–001 En suspens — Porte-clés Naël | EN PRISE',
     seoDescription:
-      'En suspens — Naël, étude I. Porte-clés · Chapitre I · Parution à venir.',
+      'EP–001 En suspens, porte-clés de l’édition Les heures creuses (Naël · Chapitre I). Parution à venir chez EN PRISE.',
     galerie: galeries['en-suspens'],
   },
   {
     slug: 'a-lepaule',
     editionId: 'les-heures-creuses',
-    numero: '02',
-    reference: '02 / À l’épaule',
+    code: 'EP–002',
     nom: 'À l’épaule',
-    legendeSerie: 'Naël, étude II',
+    personnageChapitre: 'Naël · Chapitre I',
     texte:
-      'Assis sur la marche, il laisse retomber la tête. Le métal contre sa joue a gardé la fraîcheur de la nuit.',
+      'Le poids du silence, la proximité du métal. Naël se replie autour d’une présence familière, dans un geste qui tient autant du refuge que de l’attachement.',
+    statutLibelle: 'Parution à venir',
     fonctionAccessible: 'Porte-briquet',
-    notice: 'Porte-briquet · Chapitre I · Parution à venir',
+    notice: 'Porte-briquet · Chapitre I',
     autrePieceSlug: 'en-suspens',
+    autrePieceCode: 'EP–001',
     autrePieceNom: 'En suspens',
-    editionRoute: '/collection',
+    editionRoute: '/editions/les-heures-creuses',
     editionTitre: 'Les heures creuses',
-    seoTitle: 'À l’épaule — Porte-briquet Naël | EN PRISE',
+    seoTitle: 'EP–002 À l’épaule — Porte-briquet Naël | EN PRISE',
     seoDescription:
-      'À l’épaule — Naël, étude II. Porte-briquet · Chapitre I · Parution à venir.',
+      'EP–002 À l’épaule, porte-briquet de l’édition Les heures creuses (Naël · Chapitre I). Parution à venir chez EN PRISE.',
     galerie: galeries['a-lepaule'],
   },
 ];
@@ -93,83 +105,111 @@ export const piecesChapitreII: PieceData[] = [
   {
     slug: 'contretemps',
     editionId: 'la-quatrieme-vue',
-    numero: '03',
-    reference: '03 / Contretemps',
+    code: 'EP–003',
     nom: 'Contretemps',
-    legendeSerie: '03 / Inès, étude I',
+    personnageChapitre: 'Inès · Chapitre II',
     texte:
-      'Le flash s’est éteint. Derrière le rideau, la machine travaille encore. Inès ramène les genoux contre elle. Pendant quelques secondes, elle a la cabine pour elle seule.',
+      'Le monde poursuit son mouvement. Inès, elle, s’accorde quelques secondes de retrait. Une posture intime, comme une respiration à l’écart du rythme des autres.',
+    statutLibelle: 'Parution à venir',
     fonctionAccessible: 'Porte-clés',
-    notice: 'Porte-clés · Chapitre II · Parution à venir',
+    notice: 'Porte-clés · Chapitre II',
     autrePieceSlug: 'bande-temoin',
+    autrePieceCode: 'EP–004',
     autrePieceNom: 'Bande témoin',
     editionRoute: '/editions/la-quatrieme-vue',
     editionTitre: 'La quatrième vue',
-    seoTitle: 'Contretemps — Porte-clés Inès | EN PRISE',
+    seoTitle: 'EP–003 Contretemps — Porte-clés Inès | EN PRISE',
     seoDescription:
-      'Contretemps — 03 / Inès, étude I. Porte-clés · Chapitre II · Parution à venir.',
+      'EP–003 Contretemps, porte-clés de l’édition La quatrième vue (Inès · Chapitre II). Parution à venir chez EN PRISE.',
     galerie: galeries['contretemps'],
   },
   {
     slug: 'bande-temoin',
     editionId: 'la-quatrieme-vue',
-    numero: '04',
-    reference: '04 / Bande témoin',
+    code: 'EP–004',
     nom: 'Bande témoin',
-    legendeSerie: '04 / Inès, étude II',
+    personnageChapitre: 'Inès · Chapitre II',
     texte:
-      'Quatre visages sèchent sur le banc. Sur le dernier, ses paupières ont devancé le flash. Inès pose un doigt sur la marge. Celle-là ira sur le palier.',
+      'Quatre images pour un instant qui ne reviendra pas. Inès retient la dernière, celle où les yeux se ferment, où le visage cesse de se composer. Il reste alors quelque chose de plus sincère.',
+    statutLibelle: 'Parution à venir',
     fonctionAccessible: 'Porte-photographie',
-    notice: 'Porte-photographie · Chapitre II · Parution à venir',
+    notice: 'Porte-photographie · Chapitre II',
     autrePieceSlug: 'contretemps',
+    autrePieceCode: 'EP–003',
     autrePieceNom: 'Contretemps',
     editionRoute: '/editions/la-quatrieme-vue',
     editionTitre: 'La quatrième vue',
-    seoTitle: 'Bande témoin — Porte-photographie Inès | EN PRISE',
+    seoTitle: 'EP–004 Bande témoin — Porte-photographie Inès | EN PRISE',
     seoDescription:
-      'Bande témoin — 04 / Inès, étude II. Porte-photographie · Chapitre II · Parution à venir.',
+      'EP–004 Bande témoin, porte-photographie de l’édition La quatrième vue (Inès · Chapitre II). Parution à venir chez EN PRISE.',
     galerie: galeries['bande-temoin'],
   },
 ];
 
 export const editionChapitreI: EditionData = {
   id: 'les-heures-creuses',
-  chapitre: 'Chapitre I',
+  chapitreNumero: 'Chapitre I',
+  labelCouverture: 'CHAPITRE I / NAËL',
   personnage: 'Naël',
-  legendeCouverture: 'Naël, chapitre I',
   titre: 'Les heures creuses',
-  route: '/collection',
-  portraitRoute: '/personnage',
-  portraitLabel: 'Portrait de Naël',
-  paragraphesOuverture: [
-    'Le jour entre dans la cage d’escalier. Naël est déjà sur le palier, la veste ouverte. Une clé tinte à l’étage du dessous. Il lève à peine les yeux.',
+  extraitAccueil:
+    'Il existe des heures où le monde semble appartenir à ceux qui ne sont pas encore partis.',
+  paragraphesIntroduction: [
+    'Avant que la ville ne s’éveille, Naël trouve refuge dans les espaces que les autres traversent sans s’arrêter.',
+    'Entre deux étages, dans la lumière encore froide du matin, il demeure un instant de plus.',
+    'Les heures creuses saisit cette parenthèse : le calme avant le mouvement, la solitude avant les retrouvailles.',
   ],
+  route: '/editions/les-heures-creuses',
   statut: 'a-venir',
+  statutLibelle: 'Parution à venir',
   couvertureDesktop: naelMedia.campagne,
+  portraitRoute: '/personnage',
+  portraitCta: 'Découvrir Naël',
+  carnetAnchor: '/journal#le-palier',
+  carnetTitre: 'Le palier',
+  voisinLabel: 'Chapitre suivant',
+  voisinRoute: '/editions/la-quatrieme-vue',
+  voisinTitre: 'La quatrième vue',
   inscriptionTitre: 'Recevoir l’annonce de parution',
-  inscriptionConfirmation: 'Vous recevrez l’annonce par e-mail.',
+  inscriptionConfirmation:
+    'Vous recevrez l’annonce de parution des Heures creuses par e-mail.',
+  seoTitle: 'Naël — Les heures creuses | EN PRISE',
+  seoDescription:
+    'Chapitre I d’EN PRISE. Entre deux étages, dans la lumière encore froide du matin, découvrez EP–001 En suspens et EP–002 À l’épaule.',
   pieces: piecesChapitreI,
 };
 
 export const editionChapitreII: EditionData = {
   id: 'la-quatrieme-vue',
-  chapitre: 'Chapitre II',
+  chapitreNumero: 'Chapitre II',
+  labelCouverture: 'CHAPITRE II / INÈS',
   personnage: 'Inès',
-  legendeCouverture: 'Inès, chapitre II',
   titre: 'La quatrième vue',
-  route: '/editions/la-quatrieme-vue',
-  portraitRoute: '/personnages/ines',
-  portraitLabel: 'Portrait d’Inès',
-  paragraphesOuverture: [
-    'C’était la clé d’Inès que Naël avait entendue, un étage plus bas. Sur le palier, ils ont une habitude : glisser une photo dans la rainure de la rampe pour celui qui rentre après l’autre. Ce matin, c’est à elle de jouer.',
-    'La cabine est au bout de la galerie. Trois fois, Inès regarde l’objectif. Au quatrième éclair, elle ferme les yeux. Elle sait déjà quelle image elle laissera à Naël.',
+  extraitAccueil:
+    'De tous les instants que l’on cherche à retenir, certains échappent à l’image.',
+  paragraphesIntroduction: [
+    'Inès conserve ce que les autres oublient. Les images imparfaites, les instants perdus, les détails que le temps efface.',
+    'Au quatrième éclair d’une cabine photographique, elle ferme les yeux. Ce portrait, le plus inattendu des quatre, sera celui qu’elle laissera à Naël.',
+    'La quatrième vue raconte cette manière discrète de rester présent dans l’absence.',
   ],
+  route: '/editions/la-quatrieme-vue',
   statut: 'a-venir',
+  statutLibelle: 'Parution à venir',
   couvertureDesktop: inesMedia.campagne,
   couvertureMobile: inesMedia.couvertureMobile,
-  inscriptionTitre: 'Recevoir l’annonce du chapitre II',
+  portraitRoute: '/personnages/ines',
+  portraitCta: 'Découvrir Inès',
+  carnetAnchor: '/journal#dans-la-rainure',
+  carnetTitre: 'Dans la rainure',
+  voisinLabel: 'Chapitre précédent',
+  voisinRoute: '/editions/les-heures-creuses',
+  voisinTitre: 'Les heures creuses',
+  inscriptionTitre: 'Recevoir l’annonce de parution',
   inscriptionConfirmation:
-    'Vous recevrez la date de parution de La quatrième vue.',
+    'Vous recevrez l’annonce de parution de La quatrième vue par e-mail.',
+  seoTitle: 'Inès — La quatrième vue | EN PRISE',
+  seoDescription:
+    'Chapitre II d’EN PRISE. Au quatrième éclair d’une cabine photographique, découvrez EP–003 Contretemps et EP–004 Bande témoin.',
   pieces: piecesChapitreII,
 };
 
@@ -182,3 +222,6 @@ export const allPieces: PieceData[] = [
 
 export const getPieceBySlug = (slug: string | undefined): PieceData | undefined =>
   allPieces.find((piece) => piece.slug === slug);
+
+export const getEditionById = (id: EditionId): EditionData =>
+  id === 'les-heures-creuses' ? editionChapitreI : editionChapitreII;

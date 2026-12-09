@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ValiderIcon } from '../components/Icons';
 import { isContactServiceConfigured, siteConfig } from '../config/site';
 import { TransitionLink } from '../context/TransitionContext';
-import { contactCopy, coverCopy, seoDefaults } from '../data/brand';
+import { contactCopy, seoDefaults, uiLabels } from '../data/brand';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 type ContactState = 'idle' | 'submitting' | 'success' | 'error';
@@ -98,12 +98,19 @@ export function ContactPage() {
             )}
 
             {!configured ? (
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1.25rem' }}>
-                <p style={{ color: 'var(--graphite)', lineHeight: 1.65 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  gap: '1.5rem',
+                }}
+              >
+                <p style={{ color: 'var(--graphite)', lineHeight: 1.68 }}>
                   {contactCopy.indisponible}
                 </p>
                 <TransitionLink to="/collection" className="text-link">
-                  {coverCopy.lien}
+                  {uiLabels.decouvrirEditions}
                 </TransitionLink>
               </div>
             ) : !hasEndpoint ? null : state === 'success' ? (

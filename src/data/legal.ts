@@ -1,4 +1,4 @@
-import { siteConfig } from '../config/site';
+import { isAlertServiceConfigured, isContactServiceConfigured, siteConfig } from '../config/site';
 
 export interface LegalSlot {
   label: string;
@@ -8,55 +8,58 @@ export interface LegalSlot {
 
 export const mentionsLegalesSlots: LegalSlot[] = [
   {
-    label: 'Éditeur du site',
+    label: 'Éditeur',
     value: siteConfig.legal.editor,
-    pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_EDITOR avant mise en production.',
+    pendingNote: 'À renseigner avant l’ouverture commerciale.',
   },
   {
-    label: 'Adresse du siège',
+    label: 'Adresse',
     value: siteConfig.legal.address,
-    pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_ADDRESS avant mise en production.',
+    pendingNote: 'À renseigner avant l’ouverture commerciale.',
   },
   {
     label: 'Direction de la publication',
     value: siteConfig.legal.publicationDirector,
-    pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_PUBLICATION_DIRECTOR avant mise en production.',
+    pendingNote: 'À renseigner avant l’ouverture commerciale.',
   },
   {
     label: 'Hébergement',
     value: siteConfig.legal.host,
-    pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_HOST avant mise en production.',
+    pendingNote: 'À renseigner avant l’ouverture commerciale.',
   },
 ];
 
-export const confidentialiteData = {
-  titre: 'Confidentialité',
-  intro:
-    'Ce site présente le premier chapitre d’EN PRISE, Les heures creuses. Aucun panier, paiement ni suivi publicitaire n’est actif.',
-  sections: [
-    {
-      titre: 'Annonce de parution',
-      texte:
-        'Lorsqu’un service d’inscription est connecté, l’adresse e-mail transmise sert uniquement à envoyer l’annonce de parution des Heures creuses. Elle peut être retirée à tout moment.',
+export const getConfidentialiteData = () => {
+  const alertActive = isAlertServiceConfigured();
+  const contactActive = isContactServiceConfigured();
+
+  return {
+    titre: 'Confidentialité',
+    intro:
+      'Ce site présente l’univers EN PRISE et ses éditions à paraître. Aucune boutique en ligne, aucun paiement ni suivi publicitaire n’est actif.',
+    sections: [
+      {
+        titre: 'Annonces de parution',
+        texte: alertActive
+          ? 'L’adresse e-mail transmise via l’inscription sur une édition sert uniquement à envoyer l’annonce de parution correspondante. Vous pouvez demander son retrait à tout moment.'
+          : 'Aucun formulaire d’inscription n’est actuellement activé sur le site. Aucune adresse e-mail n’est collectée à ce stade.',
+      },
+      {
+        titre: 'Correspondances studio',
+        texte: contactActive
+          ? 'Les informations transmises lors d’une prise de contact sont utilisées uniquement pour répondre à votre message.'
+          : 'Aucun formulaire de contact n’est actuellement activé. Aucune donnée personnelle n’est transmise depuis cette page.',
+      },
+      {
+        titre: 'Cookies et traceurs',
+        texte:
+          'Ce site ne dépose aucun cookie publicitaire et n’utilise aucun outil tiers de suivi comportemental.',
+      },
+    ],
+    responsableSlot: {
+      label: 'Contact données personnelles',
+      value: siteConfig.legal.privacyContact ?? siteConfig.contactEmail,
+      pendingNote: 'À renseigner avant l’ouverture commerciale.',
     },
-    {
-      titre: 'Messages studio',
-      texte:
-        'Lorsqu’un canal de contact est connecté, les informations envoyées servent uniquement à répondre à votre message.',
-    },
-    {
-      titre: 'Cookies',
-      texte: 'Ce site n’installe aucun cookie publicitaire ni traceur tiers.',
-    },
-  ],
-  responsableSlot: {
-    label: 'Contact données personnelles',
-    value: siteConfig.legal.privacyContact ?? siteConfig.contactEmail,
-    pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_PRIVACY_CONTACT avant mise en production.',
-  },
+  };
 };

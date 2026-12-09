@@ -42,11 +42,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
   const navigateWithTransition = useCallback(
     (to: string) => {
+      const [rawPath, hashPart] = to.split('#');
+      const targetPath = rawPath || location.pathname;
+
       // Ancre sur la même page : défilement fluide direct sans voile
-      if (to.startsWith('/#') && location.pathname === '/') {
-        const hash = to.slice(1);
+      if (hashPart && targetPath === location.pathname) {
         navigate(to);
-        scrollToTarget(hash);
+        scrollToTarget(`#${hashPart}`);
         return;
       }
 

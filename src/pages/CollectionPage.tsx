@@ -1,12 +1,8 @@
-import { EditionSection } from '../components/EditionSection';
-import { useSmoothScroll } from '../context/SmoothScrollContext';
+import { Reveal } from '../components/Reveal';
 import { TransitionLink } from '../context/TransitionContext';
-import { brand, seoDefaults } from '../data/brand';
-import {
-  editionChapitreI,
-  editionChapitreII,
-  editions,
-} from '../data/collection';
+import { collectionIndexCopy, seoDefaults, uiLabels } from '../data/brand';
+import { editions } from '../data/collection';
+import { shareImage } from '../data/media';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function CollectionPage() {
@@ -14,9 +10,9 @@ export function CollectionPage() {
     title: seoDefaults.editionsIndexTitre,
     description: seoDefaults.editionsIndexDescription,
     path: '/collection',
+    image: shareImage.src,
+    imageAlt: shareImage.alt,
   });
-
-  const { scrollToTarget } = useSmoothScroll();
 
   return (
     <>
@@ -24,56 +20,83 @@ export function CollectionPage() {
         <div className="container">
           <div className="page-intro__inner">
             <h1 id="editions-titre" className="page-intro__title">
-              Éditions
+              {collectionIndexCopy.titre}
             </h1>
-            <p className="page-intro__lead">{brand.presentationCourte}</p>
+            <p className="page-intro__lead">
+              {collectionIndexCopy.introduction}
+            </p>
           </div>
-
-          <nav className="editions-summary" aria-label="Index des chapitres">
-            {editions.map((edition) => (
-              <div key={edition.id} className="editions-summary__row">
-                <span className="mono editions-summary__chapter">
-                  {edition.legendeCouverture}
-                </span>
-                <a
-                  href={`#${edition.id}`}
-                  className="editions-summary__title"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    scrollToTarget(`#${edition.id}`);
-                  }}
-                >
-                  {edition.titre}
-                </a>
-                {edition.route !== '/collection' ? (
-                  <TransitionLink to={edition.route} className="text-link">
-                    Voir l’édition
-                  </TransitionLink>
-                ) : (
-                  <TransitionLink to="/" className="text-link">
-                    Couverture
-                  </TransitionLink>
-                )}
-              </div>
-            ))}
-          </nav>
         </div>
       </section>
 
-      <EditionSection
-        id="les-heures-creuses"
-        edition={editionChapitreI}
-        headingAs="h2"
-        borderTop
-      />
+      <section
+        className="editions-catalog"
+        aria-label="Index des éditions EN PRISE"
+      >
+        <div className="container">
+          <div className="editions-catalog__list">
+            {editions.map((edition, idx) => (
+              <Reveal key={edition.id} delay={idx * 90}>
+                <article
+                  className={`catalog-entry${
+                    idx === 1 ? ' catalog-entry--offset' : ''
+                  }`}
+                >
+                  <TransitionLink
+                    to={edition.route}
+                    className="catalog-entry__media"
+                    tabIndex={-1}
+                  >
+                    <img
+                      src={edition.couvertureDesktop.src}
+                      alt={edition.couvertureDesktop.alt}
+                      width={edition.couvertureDesktop.width}
+                      height={edition.couvertureDesktop.height}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="catalog-entry__img"
+                    />
+                  </TransitionLink>
 
-      <EditionSection
-        id="la-quatrieme-vue"
-        edition={editionChapitreII}
-        headingAs="h2"
-        showChapterLink
-        borderTop
-      />
+                  <div className="catalog-entry__info">
+                    <div className="catalog-entry__meta mono">
+                      <span>
+                        {edition.chapitreNumero} · {edition.personnage}
+                      </span>
+                      <span>{edition.statutLibelle}</span>
+                    </div>
+
+                    <h2 className="catalog-entry__title">
+                      <TransitionLink
+                        to={edition.route}
+                        className="edition-feature__title-link"
+                      >
+                        {edition.titre}
+                      </TransitionLink>
+                    </h2>
+
+                    <p className="catalog-entry__excerpt">
+                      {edition.extraitAccueil}
+                    </p>
+
+                    <div className="catalog-entry__actions">
+                      <TransitionLink to={edition.route} className="text-link">
+                        {uiLabels.decouvrirEdition}
+                      </TransitionLink>
+                      <TransitionLink
+                        to={edition.portraitRoute}
+                        className="mono catalog-entry__portrait-link"
+                      >
+                        {edition.portraitCta}
+                      </TransitionLink>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

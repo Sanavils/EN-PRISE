@@ -1,27 +1,27 @@
 import { EmblemeTeteSign } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
 import { TransitionLink } from '../context/TransitionContext';
-import { coverCopy, seoDefaults, uiLabels } from '../data/brand';
+import { seoDefaults } from '../data/brand';
 import { portraitNaelData } from '../data/editorial';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function PersonnagePage() {
+  const { media } = portraitNaelData;
+
   usePageMeta({
     title: seoDefaults.portraitNaelTitre,
     description: seoDefaults.portraitNaelDescription,
     path: '/personnage',
+    image: media.campagne.src,
+    imageAlt: media.campagne.alt,
   });
-
-  const { media } = portraitNaelData;
 
   return (
     <>
       <section className="page-intro" aria-labelledby="portrait-titre">
         <div className="container">
           <div className="page-intro__inner">
-            <p className="mono" style={{ color: 'var(--graphite)' }}>
-              {portraitNaelData.legende}
-            </p>
+            <p className="mono page-intro__label">{portraitNaelData.label}</p>
             <h1 id="portrait-titre" className="page-intro__title">
               {portraitNaelData.titre}
             </h1>
@@ -46,7 +46,13 @@ export function PersonnagePage() {
             </figure>
 
             <div className="portrait-body">
-              <p className="portrait-body__text">{portraitNaelData.texte}</p>
+              <div className="portrait-body__paragraphs">
+                {portraitNaelData.paragraphes.map((paragraph) => (
+                  <p key={paragraph} className="portrait-body__text">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
 
               <Reveal>
                 <figure className="portrait-detail">
@@ -63,11 +69,17 @@ export function PersonnagePage() {
               </Reveal>
 
               <div className="edition-header__links">
-                <TransitionLink to="/collection" className="text-link">
-                  {coverCopy.lien}
+                <TransitionLink
+                  to={portraitNaelData.lienEdition.to}
+                  className="text-link"
+                >
+                  {portraitNaelData.lienEdition.label}
                 </TransitionLink>
-                <TransitionLink to="/personnages/ines" className="text-link">
-                  {uiLabels.portraitInesLien}
+                <TransitionLink
+                  to={portraitNaelData.lienSecondaire.to}
+                  className="text-link"
+                >
+                  {portraitNaelData.lienSecondaire.label}
                 </TransitionLink>
               </div>
             </div>
@@ -81,12 +93,18 @@ export function PersonnagePage() {
             <div className="colophon-grid">
               <EmblemeTeteSign className="colophon-emblem" />
               <div className="colophon-copy">
-                <p className="colophon-copy__lead">
-                  {portraitNaelData.presentationCourte}
-                </p>
-                <p className="colophon-copy__text">
-                  {portraitNaelData.texteStudio}
-                </p>
+                {portraitNaelData.colophonParagraphes.map((paragraph, idx) => (
+                  <p
+                    key={paragraph}
+                    className={
+                      idx === 0
+                        ? 'colophon-copy__lead'
+                        : 'colophon-copy__text'
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             </div>
           </Reveal>

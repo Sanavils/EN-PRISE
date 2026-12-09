@@ -5,7 +5,7 @@ import { TransitionLink } from '../context/TransitionContext';
 import {
   brand,
   footerLinks,
-  mobileNavigation,
+  mobileNavigationGroups,
   navigation,
   uiLabels,
 } from '../data/brand';
@@ -21,6 +21,7 @@ export function Layout() {
 
   const hasOverlayCover =
     location.pathname === '/' ||
+    location.pathname === '/editions/les-heures-creuses' ||
     location.pathname === '/editions/la-quatrieme-vue';
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export function Layout() {
       const hash = location.hash;
       const timer = window.setTimeout(() => {
         scrollToTarget(hash);
-      }, 60);
+      }, 90);
       return () => window.clearTimeout(timer);
     }
     scrollToTop(true);
@@ -154,20 +155,25 @@ export function Layout() {
           </div>
 
           <nav className="mobile-drawer__nav" aria-label="Navigation mobile">
-            {mobileNavigation.map((item) => (
-              <TransitionLink
-                key={item.to}
-                to={item.to}
-                className="mobile-drawer__link"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span>{item.label}</span>
-              </TransitionLink>
+            {mobileNavigationGroups.map((group) => (
+              <div key={group.label} className="mobile-drawer__group">
+                <p className="mono mobile-drawer__group-label">{group.label}</p>
+                {group.items.map((item) => (
+                  <TransitionLink
+                    key={item.to}
+                    to={item.to}
+                    className="mobile-drawer__link"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <span>{item.label}</span>
+                  </TransitionLink>
+                ))}
+              </div>
             ))}
           </nav>
 
           <div className="mobile-drawer__foot">
-            <span className="mono">Naël, chapitre I</span>
+            <span className="mobile-drawer__signature">{brand.signature}</span>
             <EmblemeTeteSign style={{ width: '24px', height: '22px' }} />
           </div>
         </div>
