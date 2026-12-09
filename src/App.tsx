@@ -17,7 +17,7 @@ import { PieceDetailPage } from './pages/PieceDetailPage';
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <SmoothScrollProvider>
         <TransitionProvider>
           <LaunchLoader />
