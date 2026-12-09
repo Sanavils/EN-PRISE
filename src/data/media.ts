@@ -21,7 +21,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
   'en-suspens': [
     {
       id: 'en-suspens-face',
-      src: '/assets/en-suspens/face.webp',
+      src: `${import.meta.env.BASE_URL}assets/en-suspens/face.webp`,
       width: 585,
       height: 808,
       legende: 'Vue de face',
@@ -29,7 +29,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
     },
     {
       id: 'en-suspens-dos',
-      src: '/assets/en-suspens/dos.webp',
+      src: `${import.meta.env.BASE_URL}assets/en-suspens/dos.webp`,
       width: 1014,
       height: 1550,
       legende: 'Trois quarts dos',
@@ -37,7 +37,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
     },
     {
       id: 'en-suspens-prise',
-      src: '/assets/en-suspens/prise.webp',
+      src: `${import.meta.env.BASE_URL}assets/en-suspens/prise.webp`,
       width: 380,
       height: 382,
       legende: 'Les doigts sur l’anneau.',
@@ -48,7 +48,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
   'a-lepaule': [
     {
       id: 'a-lepaule-face',
-      src: '/assets/a-lepaule/face.webp',
+      src: `${import.meta.env.BASE_URL}assets/a-lepaule/face.webp`,
       width: 887,
       height: 887,
       legende: 'Vue de face',
@@ -56,7 +56,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
     },
     {
       id: 'a-lepaule-profil',
-      src: '/assets/a-lepaule/profil.webp',
+      src: `${import.meta.env.BASE_URL}assets/a-lepaule/profil.webp`,
       width: 887,
       height: 887,
       legende: 'Vue de profil',
@@ -64,7 +64,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
     },
     {
       id: 'a-lepaule-prise',
-      src: '/assets/a-lepaule/prise.webp',
+      src: `${import.meta.env.BASE_URL}assets/a-lepaule/prise.webp`,
       width: 349,
       height: 372,
       legende: 'Le creux de la main.',
@@ -75,7 +75,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
   contretemps: [
     {
       id: 'contretemps-face',
-      src: '/assets/contretemps/face.webp',
+      src: `${import.meta.env.BASE_URL}assets/contretemps/face.webp`,
       width: 626,
       height: 626,
       legende: 'Vue de face',
@@ -83,7 +83,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
     },
     {
       id: 'contretemps-dos',
-      src: '/assets/contretemps/dos.webp',
+      src: `${import.meta.env.BASE_URL}assets/contretemps/dos.webp`,
       width: 626,
       height: 626,
       legende: 'Vue de dos',
@@ -93,7 +93,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
   'bande-temoin': [
     {
       id: 'bande-temoin-face',
-      src: '/assets/bande-temoin/face.webp',
+      src: `${import.meta.env.BASE_URL}assets/bande-temoin/face.webp`,
       width: 626,
       height: 626,
       legende: 'Trois quarts',
@@ -101,7 +101,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
     },
     {
       id: 'bande-temoin-profil',
-      src: '/assets/bande-temoin/profil.webp',
+      src: `${import.meta.env.BASE_URL}assets/bande-temoin/profil.webp`,
       width: 626,
       height: 626,
       legende: 'Vue de profil',
@@ -113,7 +113,7 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
 export const naelMedia: Record<'campagne' | 'silhouette' | 'barrette', MediaItem> = {
   campagne: {
     id: 'nael-campagne',
-    src: '/assets/personnage/campagne.webp',
+    src: `${import.meta.env.BASE_URL}assets/personnage/campagne.webp`,
     width: 1536,
     height: 1024,
     legende: 'Naël, à la première lumière.',
@@ -121,7 +121,7 @@ export const naelMedia: Record<'campagne' | 'silhouette' | 'barrette', MediaItem
   },
   silhouette: {
     id: 'nael-silhouette',
-    src: '/assets/personnage/silhouette.webp',
+    src: `${import.meta.env.BASE_URL}assets/personnage/silhouette.webp`,
     width: 950,
     height: 1024,
     legende: 'Naël',
@@ -129,7 +129,7 @@ export const naelMedia: Record<'campagne' | 'silhouette' | 'barrette', MediaItem
   },
   barrette: {
     id: 'nael-barrette',
-    src: '/assets/personnage/barrette.webp',
+    src: `${import.meta.env.BASE_URL}assets/personnage/barrette.webp`,
     width: 296,
     height: 278,
     legende: 'Naël, à la première lumière.',
@@ -144,7 +144,7 @@ export const inesMedia: Record<
 > = {
   campagne: {
     id: 'ines-campagne',
-    src: '/assets/ines/campagne.webp',
+    src: `${import.meta.env.BASE_URL}assets/ines/campagne.webp`,
     width: 1536,
     height: 1024,
     legende: 'Inès, chapitre II.',
@@ -152,7 +152,7 @@ export const inesMedia: Record<
   },
   couvertureMobile: {
     id: 'ines-couverture-mobile',
-    src: '/assets/ines/couverture-mobile.webp',
+    src: `${import.meta.env.BASE_URL}assets/ines/couverture-mobile.webp`,
     width: 819,
     height: 1024,
     legende: 'Inès, chapitre II.',
@@ -160,7 +160,7 @@ export const inesMedia: Record<
   },
   silhouette: {
     id: 'ines-silhouette',
-    src: '/assets/ines/silhouette.webp',
+    src: `${import.meta.env.BASE_URL}assets/ines/silhouette.webp`,
     width: 576,
     height: 1024,
     legende: 'Inès',
@@ -169,15 +169,15 @@ export const inesMedia: Record<
 };
 
 export const homeCoverVideo = {
-  src: '/assets/personnage/couverture.mp4',
-  poster: '/assets/carnet/duo.jpg',
+  src: `${import.meta.env.BASE_URL}assets/personnage/couverture.mp4`,
+  poster: `${import.meta.env.BASE_URL}assets/carnet/duo.jpg`,
   ariaLabel:
     'Naël et Inès dans un passage en béton sous un néon, la bande photographique à la main.',
 };
 
 export const carnetDuoMedia: MediaItem = {
   id: 'carnet-duo',
-  src: '/assets/carnet/duo.jpg',
+  src: `${import.meta.env.BASE_URL}assets/carnet/duo.jpg`,
   width: 768,
   height: 1024,
   legende: 'Le palier — Naël et Inès.',
@@ -185,7 +185,7 @@ export const carnetDuoMedia: MediaItem = {
 };
 
 export const shareImage = {
-  src: '/assets/partage.jpg',
+  src: `${import.meta.env.BASE_URL}assets/partage.jpg`,
   width: 1200,
   height: 630,
   alt: 'EN PRISE — Naël, Les heures creuses.',
