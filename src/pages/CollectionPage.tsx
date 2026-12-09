@@ -36,12 +36,16 @@ export function CollectionPage() {
         <div className="container">
           <div className="editions-catalog__list">
             {editions.map((edition, idx) => (
-              <Reveal key={edition.id} delay={idx * 90}>
-                <article
-                  className={`catalog-entry${
-                    idx === 1 ? ' catalog-entry--offset' : ''
-                  }`}
-                >
+              <Reveal
+                key={edition.id}
+                delay={idx * 90}
+                className={
+                  idx === 1
+                    ? 'catalog-entry-col catalog-entry-col--offset'
+                    : 'catalog-entry-col'
+                }
+              >
+                <article className="catalog-entry">
                   <TransitionLink
                     to={edition.route}
                     className="catalog-entry__media"

@@ -2061,11 +2061,11 @@ ol {
     align-items: start;
   }
 
-  .catalog-entry {
+  .catalog-entry-col {
     grid-column: 1 / span 5;
   }
 
-  .catalog-entry--offset {
+  .catalog-entry-col--offset {
     grid-column: 7 / span 6;
     margin-top: clamp(4rem, 8vw, 7.5rem);
   }
