@@ -71,30 +71,33 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
   ],
 };
 
-export const personnageMedia: Record<'silhouette' | 'identite' | 'barrette', MediaItem> = {
+export const personnageMedia: Record<
+  'campagne' | 'silhouette' | 'barrette',
+  MediaItem
+> = {
+  campagne: {
+    id: 'personnage-campagne',
+    src: '/assets/personnage/campagne.webp',
+    width: 1536,
+    height: 1024,
+    legende: 'Naël, à la première lumière.',
+    alt: 'Naël sur le palier d’un escalier en béton, la veste noire ouverte et la main portée à sa barrette chromée, dans une lumière matinale oblique.',
+  },
   silhouette: {
     id: 'personnage-silhouette',
     src: '/assets/personnage/silhouette.webp',
     width: 950,
     height: 1024,
-    legende: 'Le garçon à la barrette — silhouette',
-    alt: 'Le garçon à la barrette en pied, main gauche portée à sa barrette chromée, veste courte noire, baggy graphite et chaussures à bouts argentés.',
-  },
-  identite: {
-    id: 'personnage-identite',
-    src: '/assets/personnage/identite.webp',
-    width: 1536,
-    height: 1024,
-    legende: 'Portrait et emblème',
-    alt: 'Planche d’identité d’EN PRISE présentant le garçon à la barrette en pied face à son emblème graphique blanc sur fond noir.',
+    legende: 'Naël',
+    alt: 'Naël en pied, main gauche portée à sa barrette chromée, veste courte noire, baggy graphite et chaussures à bouts argentés.',
   },
   barrette: {
     id: 'personnage-barrette',
     src: '/assets/personnage/barrette.webp',
     width: 296,
     height: 278,
-    legende: 'La barrette, côté tempe.',
-    alt: 'Gros plan sur le visage du garçon à la barrette, sa frange entaillée, sa barrette rectangulaire argentée et sa main qui la saisit.',
+    legende: 'Naël, à la première lumière.',
+    alt: 'Gros plan sur le visage de Naël, sa frange entaillée, sa barrette rectangulaire chromée et sa main au bord de la tempe.',
     isMacro: true,
   },
 };
@@ -103,5 +106,5 @@ export const shareImage = {
   src: '/assets/partage.jpg',
   width: 1200,
   height: 630,
-  alt: 'EN PRISE — Prises / 01, le garçon à la barrette.',
+  alt: 'EN PRISE — Naël, Les heures creuses.',
 };

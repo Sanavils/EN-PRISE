@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { LaunchLoader } from './components/LaunchLoader';
 import { Layout } from './components/Layout';
 import { SmoothScrollProvider } from './context/SmoothScrollContext';
 import { TransitionProvider } from './context/TransitionContext';
@@ -18,7 +17,6 @@ export function App() {
     <BrowserRouter>
       <SmoothScrollProvider>
         <TransitionProvider>
-          <LaunchLoader />
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />

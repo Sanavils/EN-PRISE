@@ -6,7 +6,7 @@ export function MentionsLegalesPage() {
   usePageMeta({
     title: seoDefaults.mentionsTitre,
     description:
-      'Emplacements légaux configurables du site de pré-lancement EN PRISE.',
+      'Emplacements légaux configurables du site EN PRISE.',
     path: '/mentions-legales',
   });
 
@@ -15,12 +15,11 @@ export function MentionsLegalesPage() {
       <section className="page-intro" aria-labelledby="mentions-titre">
         <div className="container">
           <div className="page-intro__inner">
-            <p className="mono eyebrow">Informations légales · Pré-lancement</p>
             <h1 id="mentions-titre" className="page-intro__title">
               Mentions légales
             </h1>
             <p className="page-intro__lead">
-              Emplacements préparés pour la publication des informations légales avant mise en production. Aucune coordonnée fictive n’est publiée.
+              Emplacements préparés avant mise en production. Aucune coordonnée fictive n’est publiée.
             </p>
           </div>
         </div>

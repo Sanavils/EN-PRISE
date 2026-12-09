@@ -11,7 +11,7 @@ export const mentionsLegalesSlots: LegalSlot[] = [
     label: 'Éditeur du site',
     value: siteConfig.legal.editor,
     pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_EDITOR avant mise en production (raison sociale, forme juridique et immatriculation).',
+      'Emplacement à renseigner via VITE_LEGAL_EDITOR avant mise en production.',
   },
   {
     label: 'Adresse du siège',
@@ -29,36 +29,34 @@ export const mentionsLegalesSlots: LegalSlot[] = [
     label: 'Hébergement',
     value: siteConfig.legal.host,
     pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_HOST avant mise en production (nom, adresse et contact de l’hébergeur).',
+      'Emplacement à renseigner via VITE_LEGAL_HOST avant mise en production.',
   },
 ];
 
 export const confidentialiteData = {
-  repere: 'Données personnelles · Pré-lancement',
   titre: 'Confidentialité',
   intro:
-    'Ce site de pré-lancement présente la collection Prises / 01. Aucune boutique, aucun panier ni suivi publicitaire n’est actif à ce stade.',
+    'Ce site présente le premier chapitre d’EN PRISE, Les heures creuses. Aucun panier, paiement ni suivi publicitaire n’est actif.',
   sections: [
     {
-      titre: 'Collecte des données',
+      titre: 'Annonce de parution',
       texte:
-        'Lorsque le service d’alerte de sortie est raccordé, l’adresse e-mail transmise sert uniquement à envoyer l’annonce de sortie de Prises / 01. Elle peut être retirée à tout moment.',
+        'Lorsqu’un service d’inscription est connecté, l’adresse e-mail transmise sert uniquement à envoyer l’annonce de parution des Heures creuses. Elle peut être retirée à tout moment.',
     },
     {
       titre: 'Messages studio',
       texte:
-        'Lorsque le formulaire de contact est raccordé, l’adresse e-mail et le message transmis sont utilisés uniquement pour répondre à la demande adressée au studio.',
+        'Lorsqu’un canal de contact est connecté, les informations envoyées servent uniquement à répondre à votre message.',
     },
     {
-      titre: 'Cookies et mesure d’audience',
-      texte:
-        'Ce site n’installe aucun cookie publicitaire ni traceur tiers.',
+      titre: 'Cookies',
+      texte: 'Ce site n’installe aucun cookie publicitaire ni traceur tiers.',
     },
   ],
   responsableSlot: {
-    label: 'Contact pour l’exercice des droits',
+    label: 'Contact données personnelles',
     value: siteConfig.legal.privacyContact ?? siteConfig.contactEmail,
     pendingNote:
-      'Emplacement à renseigner via VITE_LEGAL_PRIVACY_CONTACT (ou VITE_CONTACT_EMAIL) avant mise en production.',
+      'Emplacement à renseigner via VITE_LEGAL_PRIVACY_CONTACT avant mise en production.',
   },
 };

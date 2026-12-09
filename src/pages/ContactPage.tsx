@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { BarretteSign, ContactIcon, ValiderIcon } from '../components/Icons';
+import { ValiderIcon } from '../components/Icons';
 import { isContactServiceConfigured, siteConfig } from '../config/site';
 import { TransitionLink } from '../context/TransitionContext';
-import { contactCopy, seoDefaults } from '../data/brand';
+import { contactCopy, coverCopy, seoDefaults } from '../data/brand';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 type ContactState = 'idle' | 'submitting' | 'success' | 'error';
@@ -76,7 +76,6 @@ export function ContactPage() {
       <section className="page-intro" aria-labelledby="contact-titre">
         <div className="container">
           <div className="page-intro__inner">
-            <p className="mono eyebrow">{contactCopy.repere}</p>
             <h1 id="contact-titre" className="page-intro__title">
               {contactCopy.titre}
             </h1>
@@ -87,124 +86,97 @@ export function ContactPage() {
       <section>
         <div className="container">
           <div className="narrow-section">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <p className="mono eyebrow">Studio EN PRISE</p>
-              {siteConfig.contactEmail && (
-                <div className="info-box">
-                  <p className="mono eyebrow">Adresse directe</p>
-                  <a
-                    href={`mailto:${siteConfig.contactEmail}`}
-                    className="text-action"
-                  >
-                    <ContactIcon className="icon" />
-                    <span>{siteConfig.contactEmail}</span>
-                  </a>
-                </div>
-              )}
-            </div>
+            {siteConfig.contactEmail && (
+              <p style={{ marginBottom: '1.75rem' }}>
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="text-link"
+                >
+                  {siteConfig.contactEmail}
+                </a>
+              </p>
+            )}
 
-            <div>
-              {!configured ? (
-                <div className="info-box" role="status">
-                  <p
-                    className="mono"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.5rem',
+            {!configured ? (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1.25rem' }}>
+                <p style={{ color: 'var(--graphite)', lineHeight: 1.65 }}>
+                  {contactCopy.indisponible}
+                </p>
+                <TransitionLink to="/collection" className="text-link">
+                  {coverCopy.lien}
+                </TransitionLink>
+              </div>
+            ) : !hasEndpoint ? null : state === 'success' ? (
+              <div className="form-feedback" role="status" aria-live="polite">
+                <ValiderIcon className="icon" />
+                <span>{contactCopy.confirmation}</span>
+              </div>
+            ) : (
+              <form className="form-stack" onSubmit={handleSubmit} noValidate>
+                <div className="field">
+                  <label htmlFor="contact-email" className="field__label">
+                    {contactCopy.champEmail}
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    required
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      if (state === 'error') {
+                        setState('idle');
+                        setErrorMessage(null);
+                      }
                     }}
+                    className="field__input"
+                    disabled={state === 'submitting'}
+                  />
+                </div>
+
+                <div className="field">
+                  <label htmlFor="contact-message" className="field__label">
+                    {contactCopy.champMessage}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    value={message}
+                    onChange={(event) => {
+                      setMessage(event.target.value);
+                      if (state === 'error') {
+                        setState('idle');
+                        setErrorMessage(null);
+                      }
+                    }}
+                    className="field__textarea"
+                    disabled={state === 'submitting'}
+                  />
+                </div>
+
+                {errorMessage && (
+                  <p className="form-feedback" role="alert">
+                    {errorMessage}
+                  </p>
+                )}
+
+                <div>
+                  <button
+                    type="submit"
+                    className="btn"
+                    disabled={state === 'submitting'}
                   >
-                    <BarretteSign className="detail-frame__barrette" />
-                    <span>À venir</span>
-                  </p>
-                  <p style={{ fontSize: '1.0625rem', fontWeight: 500 }}>
-                    {contactCopy.indisponible}
-                  </p>
-                  <div style={{ paddingTop: '0.4rem' }}>
-                    <TransitionLink to="/collection" className="text-action">
-                      Voir les deux pièces
-                    </TransitionLink>
-                  </div>
+                    {state === 'submitting'
+                      ? contactCopy.boutonEnvoi
+                      : contactCopy.bouton}
+                  </button>
                 </div>
-              ) : !hasEndpoint ? (
-                <div className="info-box">
-                  <p className="mono eyebrow">Canal actif</p>
-                  <p style={{ color: 'var(--graphite)', lineHeight: 1.6 }}>
-                    Utilisez l’adresse indiquée ci-contre pour écrire au studio EN PRISE.
-                  </p>
-                </div>
-              ) : state === 'success' ? (
-                <div className="form-feedback" role="status" aria-live="polite">
-                  <ValiderIcon className="icon" />
-                  <span>{contactCopy.confirmation}</span>
-                </div>
-              ) : (
-                <form className="form-stack" onSubmit={handleSubmit} noValidate>
-                  <div className="field">
-                    <label htmlFor="contact-email" className="field__label">
-                      {contactCopy.champEmail}
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      inputMode="email"
-                      required
-                      value={email}
-                      onChange={(event) => {
-                        setEmail(event.target.value);
-                        if (state === 'error') {
-                          setState('idle');
-                          setErrorMessage(null);
-                        }
-                      }}
-                      className="field__input"
-                      disabled={state === 'submitting'}
-                    />
-                  </div>
-
-                  <div className="field">
-                    <label htmlFor="contact-message" className="field__label">
-                      {contactCopy.champMessage}
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      required
-                      value={message}
-                      onChange={(event) => {
-                        setMessage(event.target.value);
-                        if (state === 'error') {
-                          setState('idle');
-                          setErrorMessage(null);
-                        }
-                      }}
-                      className="field__textarea"
-                      disabled={state === 'submitting'}
-                    />
-                  </div>
-
-                  {errorMessage && (
-                    <p className="form-feedback" role="alert">
-                      {errorMessage}
-                    </p>
-                  )}
-
-                  <div>
-                    <button
-                      type="submit"
-                      className="btn btn--primary-on-chalk"
-                      disabled={state === 'submitting'}
-                    >
-                      {state === 'submitting'
-                        ? contactCopy.boutonEnvoi
-                        : contactCopy.bouton}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
+              </form>
+            )}
           </div>
         </div>
       </section>

@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 import { TransitionLink } from '../context/TransitionContext';
-import { brand, footerLinks, navigation, uiLabels } from '../data/brand';
+import {
+  brand,
+  footerLinks,
+  mobileNavigation,
+  navigation,
+  uiLabels,
+} from '../data/brand';
 import { EmblemeTeteSign, FermerIcon, MenuIcon } from './Icons';
 
 export function Layout() {
@@ -12,6 +18,8 @@ export function Layout() {
     useSmoothScroll();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -57,9 +65,6 @@ export function Layout() {
   };
 
   const isNavItemActive = (to: string) => {
-    if (to.includes('#')) {
-      return location.pathname === '/' && location.hash === '#alerte-sortie';
-    }
     if (to === '/collection') {
       return (
         location.pathname === '/collection' ||
@@ -75,15 +80,16 @@ export function Layout() {
         {uiLabels.allerAuContenu}
       </a>
 
-      <header className="site-header">
+      <header
+        className={`site-header${isHome ? ' site-header--overlay' : ''}`}
+      >
         <div className="site-header__inner">
           <TransitionLink
             to="/"
-            className="brand-lockup"
+            className="brand-wordmark"
             aria-label="EN PRISE — Accueil"
           >
-            <EmblemeTeteSign className="brand-lockup__emblem" />
-            <span className="brand-lockup__wordmark">{brand.nom}</span>
+            {brand.nom}
           </TransitionLink>
 
           <nav className="site-nav" aria-label="Navigation principale">
@@ -109,7 +115,6 @@ export function Layout() {
             aria-controls="menu-mobile"
             onClick={() => setMenuOpen(true)}
           >
-            <span className="menu-toggle__label mono">Menu</span>
             <MenuIcon className="icon" />
           </button>
         </div>
@@ -121,22 +126,21 @@ export function Layout() {
           className="mobile-drawer"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu de navigation"
+          aria-label="Menu"
         >
           <div className="mobile-drawer__top">
             <TransitionLink
               to="/"
-              className="brand-lockup"
+              className="brand-wordmark"
               aria-label="EN PRISE — Accueil"
               onClick={() => setMenuOpen(false)}
             >
-              <EmblemeTeteSign className="brand-lockup__emblem" />
-              <span className="brand-lockup__wordmark">{brand.nom}</span>
+              {brand.nom}
             </TransitionLink>
             <button
               ref={closeButtonRef}
               type="button"
-              className="icon-button icon-button--ink"
+              className="menu-toggle"
               aria-label={uiLabels.menuFermer}
               onClick={handleCloseMenu}
             >
@@ -145,33 +149,21 @@ export function Layout() {
           </div>
 
           <nav className="mobile-drawer__nav" aria-label="Navigation mobile">
-            {navigation.map((item, idx) => (
+            {mobileNavigation.map((item) => (
               <TransitionLink
                 key={item.to}
                 to={item.to}
                 className="mobile-drawer__link"
                 onClick={() => setMenuOpen(false)}
               >
-                <span className="mono mobile-drawer__index">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
                 <span>{item.label}</span>
               </TransitionLink>
             ))}
-            <TransitionLink
-              to="/contact"
-              className="mobile-drawer__link"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span className="mono mobile-drawer__index">05</span>
-              <span>Contact</span>
-            </TransitionLink>
           </nav>
 
           <div className="mobile-drawer__foot">
-            <p className="mono">
-              {brand.nom} — {brand.signature}
-            </p>
+            <span className="mono">Naël, chapitre I</span>
+            <EmblemeTeteSign style={{ width: '24px', height: '22px' }} />
           </div>
         </div>
       )}
@@ -184,28 +176,19 @@ export function Layout() {
 
       <footer className="site-footer">
         <div className="site-footer__inner">
-          <div className="site-footer__monument">
-            <div className="site-footer__brand-group">
-              <EmblemeTeteSign className="site-footer__emblem" />
-              <span className="site-footer__wordmark">{brand.nom}</span>
-            </div>
-            <p className="site-footer__sig mono">{brand.signature}</p>
-          </div>
+          <span className="site-footer__brand">{brand.nom}</span>
 
-          <div className="site-footer__bar mono">
-            <span>{brand.nom}</span>
-            <nav className="site-footer__links" aria-label="Pied de page">
-              {footerLinks.map((item) => (
-                <TransitionLink
-                  key={item.to}
-                  to={item.to}
-                  className="site-footer__link"
-                >
-                  {item.label}
-                </TransitionLink>
-              ))}
-            </nav>
-          </div>
+          <nav className="site-footer__links" aria-label="Pied de page">
+            {footerLinks.map((item) => (
+              <TransitionLink
+                key={item.to}
+                to={item.to}
+                className="site-footer__link"
+              >
+                {item.label}
+              </TransitionLink>
+            ))}
+          </nav>
         </div>
       </footer>
     </div>

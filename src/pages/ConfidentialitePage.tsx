@@ -16,7 +16,6 @@ export function ConfidentialitePage() {
       <section className="page-intro" aria-labelledby="confidentialite-titre">
         <div className="container">
           <div className="page-intro__inner">
-            <p className="mono eyebrow">{confidentialiteData.repere}</p>
             <h1 id="confidentialite-titre" className="page-intro__title">
               {confidentialiteData.titre}
             </h1>

@@ -2,82 +2,72 @@ import { galeries, type MediaItem, type PieceSlug } from './media';
 
 export type ReleaseState = 'a-venir' | 'date-fixee' | 'disponible';
 
-export interface CollectionData {
-  id: 'prises-01';
-  numero: string;
+export interface EditionData {
+  id: 'les-heures-creuses';
+  chapitre: string;
   titre: string;
-  repere: string;
+  texteOuverture: string;
   statut: ReleaseState;
-  statutLibelle: string;
-  introduction: string;
 }
 
 export interface PieceData {
   slug: PieceSlug;
   numero: string;
-  repere: string;
+  reference: string;
   nom: string;
-  fonction: string;
-  iconKey: 'porte-cles' | 'porte-briquet';
-  statut: ReleaseState;
-  statutLibelle: string;
+  legendeSerie: string;
   texte: string;
-  legendeDetail: string;
+  fonctionAccessible: string;
+  notice: string;
   autrePieceSlug: PieceSlug;
-  autrePieceLabel: string;
+  autrePieceNom: string;
   seoTitle: string;
   seoDescription: string;
   galerie: MediaItem[];
 }
 
-export const collectionPrises01: CollectionData = {
-  id: 'prises-01',
-  numero: '01',
-  titre: 'Prises / 01',
-  repere: 'Prises / 01 · À venir',
+export const editionChapitreI: EditionData = {
+  id: 'les-heures-creuses',
+  chapitre: 'Chapitre I',
+  titre: 'Les heures creuses',
+  texteOuverture:
+    'Le jour entre dans la cage d’escalier. Naël est déjà sur le palier, la veste ouverte. Une clé tinte à l’étage du dessous. Il lève à peine les yeux.',
   statut: 'a-venir',
-  statutLibelle: 'À venir',
-  introduction:
-    'L’une se balance au trousseau. L’autre tient au creux des bras.',
 };
 
 export const pieces: PieceData[] = [
   {
     slug: 'en-suspens',
     numero: '01',
-    repere: '01 / Porte-clés',
+    reference: '01 / En suspens',
     nom: 'En suspens',
-    fonction: 'Porte-clés',
-    iconKey: 'porte-cles',
-    statut: collectionPrises01.statut,
-    statutLibelle: collectionPrises01.statutLibelle,
+    legendeSerie: 'Naël, étude I',
     texte:
-      'Ses mains se referment sur l’anneau. Les manches remontent, un genou se plie. Entre les clés, la figurine se balance au rythme du pas.',
-    legendeDetail: 'Les doigts sur l’anneau.',
+      'En bas, une porte se referme. La clé oscille encore. Naël a gardé un genou levé, comme si le sol pouvait attendre.',
+    fonctionAccessible: 'Porte-clés',
+    notice: 'Porte-clés · Chapitre I · Parution à venir',
     autrePieceSlug: 'a-lepaule',
-    autrePieceLabel: 'Voir À l’épaule',
-    seoTitle: 'En suspens — Porte-clés figurine | EN PRISE',
+    autrePieceNom: 'À l’épaule',
+    seoTitle: 'En suspens — Porte-clés Naël | EN PRISE',
     seoDescription:
-      'En suspens, porte-clés figurine de Prises / 01. Ses mains se referment sur l’anneau. À venir chez EN PRISE.',
+      'En suspens — Naël, étude I. Porte-clés · Chapitre I · Parution à venir.',
     galerie: galeries['en-suspens'],
   },
   {
     slug: 'a-lepaule',
     numero: '02',
-    repere: '02 / Porte-briquet',
+    reference: '02 / À l’épaule',
     nom: 'À l’épaule',
-    fonction: 'Porte-briquet',
-    iconKey: 'porte-briquet',
-    statut: collectionPrises01.statut,
-    statutLibelle: collectionPrises01.statutLibelle,
+    legendeSerie: 'Naël, étude II',
     texte:
-      'Il ramène le briquet contre lui. Le genou en cale la base, la joue effleure le capot. De l’épaule à la basket, le corps se replie autour du métal.',
-    legendeDetail: 'Le creux de la main.',
+      'Assis sur la marche, il laisse retomber la tête. Le métal contre sa joue a gardé la fraîcheur de la nuit.',
+    fonctionAccessible: 'Porte-briquet',
+    notice: 'Porte-briquet · Chapitre I · Parution à venir',
     autrePieceSlug: 'en-suspens',
-    autrePieceLabel: 'Voir En suspens',
-    seoTitle: 'À l’épaule — Figurine porte-briquet | EN PRISE',
+    autrePieceNom: 'En suspens',
+    seoTitle: 'À l’épaule — Porte-briquet Naël | EN PRISE',
     seoDescription:
-      'À l’épaule, figurine porte-briquet de Prises / 01. Il ramène le briquet contre lui. À venir chez EN PRISE.',
+      'À l’épaule — Naël, étude II. Porte-briquet · Chapitre I · Parution à venir.',
     galerie: galeries['a-lepaule'],
   },
 ];
