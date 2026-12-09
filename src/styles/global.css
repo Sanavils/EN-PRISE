@@ -590,6 +590,19 @@ ol {
   background-color: #6b6b6b;
 }
 
+.cover__media--video {
+  background-color: var(--encre);
+}
+
+.cover__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 42%;
+}
+
 .cover__img {
   position: absolute;
   inset: 0;
@@ -805,8 +818,12 @@ ol {
 
 /* Index Éditions (deux chapitres : Naël & Inès) */
 .editions-index-section {
-  padding: clamp(3rem, 6vw, 5.5rem) 0;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
   border-top: 1px solid var(--filet-doux);
+}
+
+.editions-index-section--top {
+  border-top: none;
 }
 
 .editions-index-header {
@@ -954,13 +971,16 @@ ol {
 
 .carnet-teaser__media {
   width: 100%;
-  max-width: 240px;
+  max-width: 280px;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
+  background-color: var(--encre);
 }
 
 .carnet-teaser__img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
   transition: transform 620ms var(--ease-expo);
 }
@@ -1675,7 +1695,20 @@ ol {
     max-height: none;
   }
 
-  .cover__img {
+  .cover__media--video {
+  background-color: var(--encre);
+}
+
+.cover__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 42%;
+}
+
+.cover__img {
     object-position: 60% 18%;
   }
 
@@ -1748,8 +1781,8 @@ ol {
   }
 
   .carnet-teaser {
-    grid-template-columns: 220px 1fr;
-    gap: 2.5rem;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
   }
 
   .portrait-layout {

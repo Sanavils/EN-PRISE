@@ -168,6 +168,22 @@ export const inesMedia: Record<
   },
 };
 
+export const homeCoverVideo = {
+  src: '/assets/personnage/couverture.mp4',
+  poster: '/assets/carnet/duo.jpg',
+  ariaLabel:
+    'Naël et Inès dans un passage en béton sous un néon, la bande photographique à la main.',
+};
+
+export const carnetDuoMedia: MediaItem = {
+  id: 'carnet-duo',
+  src: '/assets/carnet/duo.jpg',
+  width: 768,
+  height: 1024,
+  legende: 'Le palier — Naël et Inès.',
+  alt: 'Naël assis et Inès debout dans un passage en béton sous un néon, tenant la bande de quatre photographies.',
+};
+
 export const shareImage = {
   src: '/assets/partage.jpg',
   width: 1200,

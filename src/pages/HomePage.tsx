@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { EditionSection } from '../components/EditionSection';
 import { Reveal } from '../components/Reveal';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
@@ -5,7 +6,7 @@ import { TransitionLink } from '../context/TransitionContext';
 import { coverCopy, seoDefaults } from '../data/brand';
 import { editionChapitreI, editionChapitreII } from '../data/collection';
 import { carnetNotes } from '../data/editorial';
-import { inesMedia, naelMedia } from '../data/media';
+import { homeCoverVideo, inesMedia, naelMedia } from '../data/media';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function HomePage() {
@@ -16,21 +17,47 @@ export function HomePage() {
   });
 
   const { scrollToTarget } = useSmoothScroll();
-  const coverPhoto = naelMedia.campagne;
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReduced) {
+      video.pause();
+      return;
+    }
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Fallback silencieux sur le poster si l'autoplay est bloqué
+      });
+    }
+  }, []);
+
+  const carnetVisual = carnetNotes.palier.visuelAccueil;
 
   return (
     <>
       <section className="cover" aria-labelledby="couverture-titre">
-        <div className="cover__media">
-          <img
-            src={coverPhoto.src}
-            alt={coverPhoto.alt}
-            width={coverPhoto.width}
-            height={coverPhoto.height}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="cover__img"
+        <div className="cover__media cover__media--video">
+          <video
+            ref={videoRef}
+            className="cover__video"
+            src={homeCoverVideo.src}
+            poster={homeCoverVideo.poster}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label={homeCoverVideo.ariaLabel}
           />
           <div className="cover__top-scrim" aria-hidden="true" />
           <div className="cover__bottom-scrim" aria-hidden="true" />
@@ -43,11 +70,11 @@ export function HomePage() {
               {coverCopy.titre}
             </h1>
             <a
-              href="#edition"
+              href="#editions"
               className="text-link cover__link"
               onClick={(event) => {
                 event.preventDefault();
-                scrollToTarget('#edition');
+                scrollToTarget('#editions');
               }}
             >
               {coverCopy.lien}
@@ -56,16 +83,18 @@ export function HomePage() {
         </div>
       </section>
 
-      <EditionSection id="edition" edition={editionChapitreI} headingAs="h2" />
-
       <section
-        className="editions-index-section"
+        id="editions"
+        className="editions-index-section editions-index-section--top"
         aria-labelledby="index-editions-titre"
       >
         <div className="container">
           <Reveal>
             <div className="editions-index-header">
-              <h2 id="index-editions-titre" className="mono editions-index__label">
+              <h2
+                id="index-editions-titre"
+                className="mono editions-index__label"
+              >
                 Éditions
               </h2>
               <TransitionLink to="/collection" className="text-link">
@@ -74,9 +103,13 @@ export function HomePage() {
             </div>
 
             <div className="editions-index-grid">
-              <TransitionLink
-                to="/collection#les-heures-creuses"
+              <a
+                href="#chapitre-1"
                 className="chapter-card"
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollToTarget('#chapitre-1');
+                }}
               >
                 <div className="chapter-card__media">
                   <img
@@ -97,7 +130,7 @@ export function HomePage() {
                     {editionChapitreI.legendeCouverture}
                   </span>
                 </div>
-              </TransitionLink>
+              </a>
 
               <TransitionLink
                 to="/editions/la-quatrieme-vue"
@@ -128,6 +161,21 @@ export function HomePage() {
         </div>
       </section>
 
+      <EditionSection
+        id="chapitre-1"
+        edition={editionChapitreI}
+        headingAs="h2"
+        borderTop
+      />
+
+      <EditionSection
+        id="chapitre-2"
+        edition={editionChapitreII}
+        headingAs="h2"
+        showChapterLink
+        borderTop
+      />
+
       <section
         className="carnet-teaser-section"
         aria-labelledby="carnet-entree-titre"
@@ -141,10 +189,10 @@ export function HomePage() {
                 tabIndex={-1}
               >
                 <img
-                  src={carnetNotes.palier.detailTempe.src}
-                  alt={carnetNotes.palier.detailTempe.alt}
-                  width={carnetNotes.palier.detailTempe.width}
-                  height={carnetNotes.palier.detailTempe.height}
+                  src={carnetVisual.src}
+                  alt={carnetVisual.alt}
+                  width={carnetVisual.width}
+                  height={carnetVisual.height}
                   loading="lazy"
                   decoding="async"
                   className="carnet-teaser__img"

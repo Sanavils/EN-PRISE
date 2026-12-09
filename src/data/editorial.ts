@@ -1,5 +1,5 @@
 import { brand } from './brand';
-import { inesMedia, naelMedia } from './media';
+import { carnetDuoMedia, inesMedia, naelMedia } from './media';
 
 export const portraitNaelData = {
   legende: 'Naël, chapitre I',
@@ -30,6 +30,7 @@ export const carnetNotes = {
     legendePhoto: 'Naël, à la première lumière.',
     photoPrincipale: naelMedia.campagne,
     detailTempe: naelMedia.barrette,
+    visuelAccueil: carnetDuoMedia,
   },
   rainure: {
     id: 'dans-la-rainure',
