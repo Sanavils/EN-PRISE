@@ -6,6 +6,7 @@
   --filet-doux: rgba(16, 16, 16, 0.14);
   --filet-clair: rgba(242, 241, 238, 0.24);
   --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 *,
@@ -72,6 +73,135 @@ ol {
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+/* =========================================================
+   ÉCRAN DE CHARGEMENT D'OUVERTURE (logo EN PRISE)
+   ========================================================= */
+.launch-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: var(--encre);
+  color: var(--craie);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transform: translateY(0);
+  transition: transform 560ms var(--ease-curtain);
+  will-change: transform;
+}
+
+.launch-loader.is-exiting {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.launch-loader__center {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.launch-loader__lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.launch-loader__emblem {
+  width: 52px;
+  height: 48px;
+  color: var(--craie);
+  flex-shrink: 0;
+}
+
+.launch-loader__divider {
+  width: 1px;
+  height: 44px;
+  background-color: var(--filet-clair);
+  flex-shrink: 0;
+}
+
+.launch-loader__brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.launch-loader__wordmark {
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--craie);
+}
+
+.launch-loader__subtitle {
+  color: var(--argent);
+}
+
+.launch-loader__progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.launch-loader__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--argent);
+}
+
+.launch-loader__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.launch-loader__barrette {
+  width: 12px;
+  height: 13px;
+  color: var(--craie);
+}
+
+.launch-loader__percent {
+  color: var(--craie);
+  font-variant-numeric: tabular-nums;
+}
+
+.launch-loader__track {
+  width: 100%;
+  height: 1px;
+  background-color: var(--filet-clair);
+  overflow: hidden;
+}
+
+.launch-loader__fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--craie);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.launch-loader__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--argent);
 }
 
 /* =========================================================
