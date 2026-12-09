@@ -599,6 +599,10 @@ ol {
   object-position: 63% 16%;
 }
 
+.cover__img--ines {
+  object-position: 50% 15%;
+}
+
 /* Voile localisé uniquement sous la barre du haut (lisibilité du header) */
 .cover__top-scrim {
   position: absolute;
@@ -658,11 +662,25 @@ ol {
   background-color: var(--craie);
 }
 
+.edition-section--bordered {
+  border-top: 1px solid var(--filet-doux);
+}
+
 .edition-header {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
   margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.edition-header__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.edition-header__chapter {
+  color: var(--graphite);
 }
 
 .edition-header__title {
@@ -676,14 +694,21 @@ ol {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.35rem;
-  max-width: 44ch;
+  gap: 1.25rem;
+  max-width: 46ch;
 }
 
 .edition-header__text {
   font-size: 1rem;
   line-height: 1.65;
   color: var(--graphite);
+}
+
+.edition-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 0.25rem;
 }
 
 .edition-grid {
@@ -776,6 +801,139 @@ ol {
   font-size: 1.125rem;
   font-weight: 500;
   margin-bottom: 1.15rem;
+}
+
+/* Index Éditions (deux chapitres : Naël & Inès) */
+.editions-index-section {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+  border-top: 1px solid var(--filet-doux);
+}
+
+.editions-index-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.editions-index__label {
+  color: var(--graphite);
+  text-transform: uppercase;
+}
+
+.editions-index-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.chapter-card__media {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--craie);
+}
+
+.chapter-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 18%;
+  transition: transform 680ms var(--ease-expo);
+}
+
+.chapter-card:hover .chapter-card__img {
+  transform: scale(1.03);
+}
+
+.chapter-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--filet-doux);
+  transition: border-color 260ms ease;
+}
+
+.chapter-card:hover .chapter-card__meta {
+  border-top-color: var(--encre);
+}
+
+.chapter-card__title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.chapter-card__ref {
+  color: var(--graphite);
+}
+
+/* Index compact sur /collection */
+.editions-summary {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--filet-doux);
+}
+
+.editions-summary__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--filet-doux);
+  align-items: baseline;
+}
+
+.editions-summary__chapter {
+  color: var(--graphite);
+}
+
+.editions-summary__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: opacity 200ms ease;
+}
+
+.editions-summary__title:hover {
+  opacity: 0.65;
+}
+
+/* Passerelle bas de chapitre II */
+.chapter-bridge-section {
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6rem);
+  border-top: 1px solid var(--filet-doux);
+}
+
+.chapter-bridge {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.chapter-bridge__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.chapter-bridge__meta {
+  color: var(--graphite);
+}
+
+.chapter-bridge__title {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 /* =========================================================
@@ -922,6 +1080,19 @@ ol {
   color: var(--graphite);
 }
 
+.monolith-info__edition-back {
+  padding-top: 0.75rem;
+}
+
+.edition-back-link {
+  color: var(--graphite);
+  transition: color 200ms ease;
+}
+
+.edition-back-link:hover {
+  color: var(--encre);
+}
+
 /* Galerie produit */
 @keyframes gallerySwap {
   from {
@@ -1027,6 +1198,10 @@ ol {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.65rem;
+}
+
+.gallery__thumbs--two {
+  grid-template-columns: repeat(2, minmax(0, 120px));
 }
 
 .gallery__thumb {
@@ -1252,7 +1427,33 @@ ol {
   color: var(--graphite);
 }
 
+.portrait-figure--tall {
+  max-width: 440px;
+}
+
 /* Carnet (/journal) */
+.carnet-entry {
+  scroll-margin-top: 72px;
+}
+
+.carnet-entry--second {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--filet-doux);
+}
+
+.carnet-entry__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.carnet-entry__title {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
 .carnet-article {
   padding: 0 0 clamp(4rem, 8vw, 6.5rem);
   display: flex;
@@ -1512,12 +1713,23 @@ ol {
     align-items: start;
   }
 
-  .edition-header__title {
+  .edition-header__main {
     grid-column: 1 / span 5;
   }
 
   .edition-header__side {
     grid-column: 7 / span 6;
+  }
+
+  .editions-index-grid,
+  .chapter-bridge {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .editions-summary__row {
+    grid-template-columns: 180px 1fr auto;
+    gap: 1.5rem;
   }
 
   .edition-grid {
@@ -1616,7 +1828,8 @@ ol {
     align-items: start;
   }
 
-  .gallery__thumbs {
+  .gallery__thumbs,
+  .gallery__thumbs--two {
     grid-template-columns: 1fr;
     gap: 0.75rem;
     position: sticky;

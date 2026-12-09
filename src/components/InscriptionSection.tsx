@@ -1,18 +1,22 @@
 import { useState, type FormEvent } from 'react';
 import { isAlertServiceConfigured, siteConfig } from '../config/site';
 import { inscriptionCopy } from '../data/brand';
-import { editionChapitreI } from '../data/collection';
+import type { EditionData } from '../data/collection';
 import { ValiderIcon } from './Icons';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error' | 'unsubscribed';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+interface InscriptionSectionProps {
+  edition: EditionData;
+}
+
 /**
- * Bloc d'inscription à la parution sur l'édition.
+ * Bloc d'inscription à la parution par édition.
  * Masqué intégralement si aucun service n'est configuré (VITE_ALERT_ENDPOINT).
  */
-export function InscriptionSection() {
+export function InscriptionSection({ edition }: InscriptionSectionProps) {
   const [email, setEmail] = useState('');
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
   const [state, setState] = useState<SubmitState>('idle');
@@ -22,6 +26,8 @@ export function InscriptionSection() {
   if (!isAlertServiceConfigured()) {
     return null;
   }
+
+  const inputId = `parution-email-${edition.id}`;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -46,7 +52,7 @@ export function InscriptionSection() {
         },
         body: JSON.stringify({
           email: cleanEmail,
-          edition: editionChapitreI.id,
+          edition: edition.id,
         }),
       });
 
@@ -77,7 +83,7 @@ export function InscriptionSection() {
         },
         body: JSON.stringify({
           email: submittedEmail,
-          edition: editionChapitreI.id,
+          edition: edition.id,
         }),
       });
 
@@ -96,13 +102,13 @@ export function InscriptionSection() {
 
   return (
     <div className="edition-inscription">
-      <h3 className="edition-inscription__title">{inscriptionCopy.titre}</h3>
+      <h3 className="edition-inscription__title">{edition.inscriptionTitre}</h3>
 
       {state === 'success' ? (
         <div className="form-stack">
           <div className="form-feedback" role="status" aria-live="polite">
             <ValiderIcon className="icon" />
-            <span>{inscriptionCopy.confirmation}</span>
+            <span>{edition.inscriptionConfirmation}</span>
           </div>
           {siteConfig.unsubscribeEndpoint && (
             <div>
@@ -130,11 +136,11 @@ export function InscriptionSection() {
       ) : (
         <form className="form-stack" onSubmit={handleSubmit} noValidate>
           <div className="field">
-            <label htmlFor="parution-email" className="field__label">
+            <label htmlFor={inputId} className="field__label">
               {inscriptionCopy.champLabel}
             </label>
             <input
-              id="parution-email"
+              id={inputId}
               name="email"
               type="email"
               autoComplete="email"

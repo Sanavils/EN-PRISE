@@ -32,5 +32,29 @@
       "legende": "Le creux de la main.",
       "alt": "Détail du briquet en métal brossé entre les mains et le genou relevé."
     }
+  ],
+  "contretemps": [
+    {
+      "src": "/assets/contretemps/face.webp",
+      "legende": "Vue de face",
+      "alt": "Inès assise, les bras autour des genoux, à côté de son anneau de porte-clés."
+    },
+    {
+      "src": "/assets/contretemps/dos.webp",
+      "legende": "Vue de dos",
+      "alt": "La chaîne rejoint le dos de la veste à surpiqûres rouille."
+    }
+  ],
+  "bande-temoin": [
+    {
+      "src": "/assets/bande-temoin/face.webp",
+      "legende": "Trois quarts",
+      "alt": "Inès assise sur un banc noir, une bande de quatre portraits à ses côtés."
+    },
+    {
+      "src": "/assets/bande-temoin/profil.webp",
+      "legende": "Vue de profil",
+      "alt": "La bande photographique se glisse dans la rainure du banc derrière la main d’Inès."
+    }
   ]
 }

@@ -158,7 +158,11 @@ export function ProductGallery({ pieceName, items }: ProductGalleryProps) {
         </div>
       </div>
 
-      <div className="gallery__thumbs" role="group" aria-label="Miniatures">
+      <div
+        className={`gallery__thumbs${items.length === 2 ? ' gallery__thumbs--two' : ''}`}
+        role="group"
+        aria-label="Miniatures"
+      >
         {items.map((item, idx) => {
           const selected = idx === activeIndex;
           return (

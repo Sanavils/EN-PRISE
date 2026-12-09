@@ -8,11 +8,14 @@ export interface MediaItem {
   isMacro?: boolean;
 }
 
-export type PieceSlug = 'en-suspens' | 'a-lepaule';
+export type PieceSlug =
+  | 'en-suspens'
+  | 'a-lepaule'
+  | 'contretemps'
+  | 'bande-temoin';
 
 /**
  * Médias synchronisés avec brief/galeries.json et public/assets/.
- * Aucun import ni référence vers prive/.
  */
 export const galeries: Record<PieceSlug, MediaItem[]> = {
   'en-suspens': [
@@ -69,14 +72,47 @@ export const galeries: Record<PieceSlug, MediaItem[]> = {
       isMacro: true,
     },
   ],
+  contretemps: [
+    {
+      id: 'contretemps-face',
+      src: '/assets/contretemps/face.webp',
+      width: 626,
+      height: 626,
+      legende: 'Vue de face',
+      alt: 'Inès assise, les bras autour des genoux, à côté de son anneau de porte-clés.',
+    },
+    {
+      id: 'contretemps-dos',
+      src: '/assets/contretemps/dos.webp',
+      width: 626,
+      height: 626,
+      legende: 'Vue de dos',
+      alt: 'La chaîne rejoint le dos de la veste à surpiqûres rouille.',
+    },
+  ],
+  'bande-temoin': [
+    {
+      id: 'bande-temoin-face',
+      src: '/assets/bande-temoin/face.webp',
+      width: 626,
+      height: 626,
+      legende: 'Trois quarts',
+      alt: 'Inès assise sur un banc noir, une bande de quatre portraits à ses côtés.',
+    },
+    {
+      id: 'bande-temoin-profil',
+      src: '/assets/bande-temoin/profil.webp',
+      width: 626,
+      height: 626,
+      legende: 'Vue de profil',
+      alt: 'La bande photographique se glisse dans la rainure du banc derrière la main d’Inès.',
+    },
+  ],
 };
 
-export const personnageMedia: Record<
-  'campagne' | 'silhouette' | 'barrette',
-  MediaItem
-> = {
+export const naelMedia: Record<'campagne' | 'silhouette' | 'barrette', MediaItem> = {
   campagne: {
-    id: 'personnage-campagne',
+    id: 'nael-campagne',
     src: '/assets/personnage/campagne.webp',
     width: 1536,
     height: 1024,
@@ -84,7 +120,7 @@ export const personnageMedia: Record<
     alt: 'Naël sur le palier d’un escalier en béton, la veste noire ouverte et la main portée à sa barrette chromée, dans une lumière matinale oblique.',
   },
   silhouette: {
-    id: 'personnage-silhouette',
+    id: 'nael-silhouette',
     src: '/assets/personnage/silhouette.webp',
     width: 950,
     height: 1024,
@@ -92,13 +128,43 @@ export const personnageMedia: Record<
     alt: 'Naël en pied, main gauche portée à sa barrette chromée, veste courte noire, baggy graphite et chaussures à bouts argentés.',
   },
   barrette: {
-    id: 'personnage-barrette',
+    id: 'nael-barrette',
     src: '/assets/personnage/barrette.webp',
     width: 296,
     height: 278,
     legende: 'Naël, à la première lumière.',
     alt: 'Gros plan sur le visage de Naël, sa frange entaillée, sa barrette rectangulaire chromée et sa main au bord de la tempe.',
     isMacro: true,
+  },
+};
+
+export const inesMedia: Record<
+  'campagne' | 'couvertureMobile' | 'silhouette',
+  MediaItem
+> = {
+  campagne: {
+    id: 'ines-campagne',
+    src: '/assets/ines/campagne.webp',
+    width: 1536,
+    height: 1024,
+    legende: 'Inès, chapitre II.',
+    alt: 'Inès dans une cabine photographique devant un rideau bordeaux, tenant par la marge une bande de quatre portraits en noir et blanc.',
+  },
+  couvertureMobile: {
+    id: 'ines-couverture-mobile',
+    src: '/assets/ines/couverture-mobile.webp',
+    width: 819,
+    height: 1024,
+    legende: 'Inès, chapitre II.',
+    alt: 'Inès devant le rideau bordeaux de la cabine photo, sa barrette argentée dans les cheveux et la bande de quatre portraits entre les doigts.',
+  },
+  silhouette: {
+    id: 'ines-silhouette',
+    src: '/assets/ines/silhouette.webp',
+    width: 576,
+    height: 1024,
+    legende: 'Inès',
+    alt: 'Inès en pied, main portée à sa barrette chromée, veste courte et pantalon large à surpiqûres rouille, bottes à bouts argentés.',
   },
 };
 

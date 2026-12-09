@@ -3,8 +3,9 @@ import { Reveal } from '../components/Reveal';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 import { TransitionLink } from '../context/TransitionContext';
 import { coverCopy, seoDefaults } from '../data/brand';
-import { carnetData } from '../data/editorial';
-import { personnageMedia } from '../data/media';
+import { editionChapitreI, editionChapitreII } from '../data/collection';
+import { carnetNotes } from '../data/editorial';
+import { inesMedia, naelMedia } from '../data/media';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function HomePage() {
@@ -15,7 +16,7 @@ export function HomePage() {
   });
 
   const { scrollToTarget } = useSmoothScroll();
-  const coverPhoto = personnageMedia.campagne;
+  const coverPhoto = naelMedia.campagne;
 
   return (
     <>
@@ -55,7 +56,77 @@ export function HomePage() {
         </div>
       </section>
 
-      <EditionSection id="edition" headingAs="h2" />
+      <EditionSection id="edition" edition={editionChapitreI} headingAs="h2" />
+
+      <section
+        className="editions-index-section"
+        aria-labelledby="index-editions-titre"
+      >
+        <div className="container">
+          <Reveal>
+            <div className="editions-index-header">
+              <h2 id="index-editions-titre" className="mono editions-index__label">
+                Éditions
+              </h2>
+              <TransitionLink to="/collection" className="text-link">
+                Voir les deux chapitres
+              </TransitionLink>
+            </div>
+
+            <div className="editions-index-grid">
+              <TransitionLink
+                to="/collection#les-heures-creuses"
+                className="chapter-card"
+              >
+                <div className="chapter-card__media">
+                  <img
+                    src={naelMedia.campagne.src}
+                    alt={naelMedia.campagne.alt}
+                    width={naelMedia.campagne.width}
+                    height={naelMedia.campagne.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="chapter-card__img"
+                  />
+                </div>
+                <div className="chapter-card__meta">
+                  <span className="chapter-card__title">
+                    {editionChapitreI.titre}
+                  </span>
+                  <span className="mono chapter-card__ref">
+                    {editionChapitreI.legendeCouverture}
+                  </span>
+                </div>
+              </TransitionLink>
+
+              <TransitionLink
+                to="/editions/la-quatrieme-vue"
+                className="chapter-card"
+              >
+                <div className="chapter-card__media">
+                  <img
+                    src={inesMedia.campagne.src}
+                    alt={inesMedia.campagne.alt}
+                    width={inesMedia.campagne.width}
+                    height={inesMedia.campagne.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="chapter-card__img"
+                  />
+                </div>
+                <div className="chapter-card__meta">
+                  <span className="chapter-card__title">
+                    {editionChapitreII.titre}
+                  </span>
+                  <span className="mono chapter-card__ref">
+                    {editionChapitreII.legendeCouverture}
+                  </span>
+                </div>
+              </TransitionLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <section
         className="carnet-teaser-section"
@@ -70,10 +141,10 @@ export function HomePage() {
                 tabIndex={-1}
               >
                 <img
-                  src={carnetData.detailTempe.src}
-                  alt={carnetData.detailTempe.alt}
-                  width={carnetData.detailTempe.width}
-                  height={carnetData.detailTempe.height}
+                  src={carnetNotes.palier.detailTempe.src}
+                  alt={carnetNotes.palier.detailTempe.alt}
+                  width={carnetNotes.palier.detailTempe.width}
+                  height={carnetNotes.palier.detailTempe.height}
                   loading="lazy"
                   decoding="async"
                   className="carnet-teaser__img"
@@ -82,7 +153,7 @@ export function HomePage() {
 
               <div className="carnet-teaser__body">
                 <h2 id="carnet-entree-titre" className="carnet-teaser__title">
-                  {carnetData.titre}
+                  {carnetNotes.palier.titre}
                 </h2>
                 <TransitionLink to="/journal" className="text-link">
                   Carnet

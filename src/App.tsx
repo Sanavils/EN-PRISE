@@ -6,10 +6,12 @@ import { TransitionProvider } from './context/TransitionContext';
 import { CollectionPage } from './pages/CollectionPage';
 import { ConfidentialitePage } from './pages/ConfidentialitePage';
 import { ContactPage } from './pages/ContactPage';
+import { EditionInesPage } from './pages/EditionInesPage';
 import { HomePage } from './pages/HomePage';
 import { JournalPage } from './pages/JournalPage';
 import { MentionsLegalesPage } from './pages/MentionsLegalesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PersonnageInesPage } from './pages/PersonnageInesPage';
 import { PersonnagePage } from './pages/PersonnagePage';
 import { PieceDetailPage } from './pages/PieceDetailPage';
 
@@ -23,8 +25,13 @@ export function App() {
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
               <Route path="/collection" element={<CollectionPage />} />
+              <Route
+                path="/editions/la-quatrieme-vue"
+                element={<EditionInesPage />}
+              />
               <Route path="/pieces/:slug" element={<PieceDetailPage />} />
               <Route path="/personnage" element={<PersonnagePage />} />
+              <Route path="/personnages/ines" element={<PersonnageInesPage />} />
               <Route path="/journal" element={<JournalPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/confidentialite" element={<ConfidentialitePage />} />

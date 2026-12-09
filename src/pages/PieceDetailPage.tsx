@@ -14,7 +14,8 @@ export function PieceDetailPage() {
 
   usePageMeta({
     title: piece?.seoTitle ?? 'Page introuvable | EN PRISE',
-    description: piece?.seoDescription ?? editionChapitreI.texteOuverture,
+    description:
+      piece?.seoDescription ?? editionChapitreI.paragraphesOuverture[0],
     path: piece ? `/pieces/${piece.slug}` : '/pieces',
   });
 
@@ -56,6 +57,12 @@ export function PieceDetailPage() {
                 </TransitionLink>
               </div>
             )}
+
+            <div className="monolith-info__edition-back">
+              <TransitionLink to={piece.editionRoute} className="mono edition-back-link">
+                ← {piece.editionTitre}
+              </TransitionLink>
+            </div>
           </div>
 
           <div className="monolith-product__gallery">

@@ -6,7 +6,7 @@ export interface NavItem {
 export const brand = {
   nom: 'EN PRISE',
   presentationCourte:
-    'EN PRISE compose une collection de personnages en chapitres. Naël ouvre le premier.',
+    'EN PRISE compose une collection de personnages en chapitres. Un matin sur le palier avec Naël. Quatre vues derrière un rideau avec Inès.',
   texteStudio:
     'Chaque chapitre part d’un lieu et de quelqu’un qui l’habite. Pour Naël, un palier entre deux étages. On retrouve le même visage d’une pièce à l’autre, comme deux photographies prises à quelques minutes d’intervalle.',
 };
@@ -18,8 +18,10 @@ export const navigation: NavItem[] = [
 
 export const mobileNavigation: NavItem[] = [
   { label: 'Éditions', to: '/collection' },
+  { label: 'La quatrième vue', to: '/editions/la-quatrieme-vue' },
   { label: 'Carnet', to: '/journal' },
   { label: 'Portrait de Naël', to: '/personnage' },
+  { label: 'Portrait d’Inès', to: '/personnages/ines' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -35,12 +37,16 @@ export const coverCopy = {
   lien: 'Voir l’édition',
 };
 
+export const coverInesCopy = {
+  legende: 'Inès, chapitre II',
+  titre: 'La quatrième vue',
+  lien: 'Voir l’édition',
+};
+
 export const inscriptionCopy = {
-  titre: 'Recevoir l’annonce de parution',
   champLabel: 'Adresse e-mail',
   bouton: 'M’inscrire',
   boutonEnvoi: 'Envoi…',
-  confirmation: 'Vous recevrez l’annonce par e-mail.',
   erreurSaisie: 'Vérifiez votre adresse e-mail.',
   erreurEnvoi: 'L’inscription a échoué. Réessayez.',
   desinscription: 'Me désinscrire',
@@ -69,7 +75,8 @@ export const uiLabels = {
   galerieAgrandir: 'Agrandir la photo',
   galerieFermer: 'Fermer',
   noticeTitre: 'Notice',
-  portraitLien: 'Portrait de Naël',
+  portraitNaelLien: 'Portrait de Naël',
+  portraitInesLien: 'Portrait d’Inès',
   introuvableTitre: 'Cette page est introuvable.',
   introuvableAction: 'Revenir à l’édition',
 };
@@ -78,15 +85,21 @@ export const seoDefaults = {
   accueilTitre: 'EN PRISE — Naël, Les heures creuses',
   accueilDescription:
     'Naël sur le palier, à la première lumière. Découvrez Les heures creuses, le premier chapitre d’EN PRISE, et ses deux pièces de collection.',
-  editionTitre: 'Les heures creuses — Éditions | EN PRISE',
-  editionDescription:
-    'Le jour entre dans la cage d’escalier. Naël est déjà sur le palier, la veste ouverte. Découvrez En suspens et À l’épaule.',
-  portraitTitre: 'Naël — Portrait | EN PRISE',
-  portraitDescription:
+  editionsIndexTitre: 'Éditions — Naël & Inès | EN PRISE',
+  editionsIndexDescription:
+    'Les deux premiers chapitres d’EN PRISE : Les heures creuses avec Naël et La quatrième vue avec Inès.',
+  editionInesTitre: 'Inès — La quatrième vue | EN PRISE',
+  editionInesDescription:
+    'Dans une cabine photographique au bout de la galerie, Inès laisse une image à Naël. Découvrez Contretemps et Bande témoin, les deux pièces du chapitre II.',
+  portraitNaelTitre: 'Naël — Portrait | EN PRISE',
+  portraitNaelDescription:
     'Il connaît cet escalier par le bruit des pas. Portrait de Naël, premier chapitre d’EN PRISE.',
-  carnetTitre: 'Le palier — Carnet | EN PRISE',
+  portraitInesTitre: 'Inès — Portrait | EN PRISE',
+  portraitInesDescription:
+    'Elle garde les bandes entières jusqu’au retour. Portrait d’Inès, deuxième chapitre d’EN PRISE.',
+  carnetTitre: 'Carnet — Le palier & Dans la rainure | EN PRISE',
   carnetDescription:
-    'À cette heure, l’escalier prend la lumière de côté. Note du carnet EN PRISE autour de Naël.',
+    'Deux notes du carnet EN PRISE : Le palier avec Naël et Dans la rainure avec Inès.',
   contactTitre: 'Contact | EN PRISE',
   contactDescription: 'Écrire au studio EN PRISE.',
   confidentialiteTitre: 'Confidentialité | EN PRISE',

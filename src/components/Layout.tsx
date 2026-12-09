@@ -19,7 +19,9 @@ export function Layout() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const isHome = location.pathname === '/';
+  const hasOverlayCover =
+    location.pathname === '/' ||
+    location.pathname === '/editions/la-quatrieme-vue';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -68,6 +70,7 @@ export function Layout() {
     if (to === '/collection') {
       return (
         location.pathname === '/collection' ||
+        location.pathname.startsWith('/editions/') ||
         location.pathname.startsWith('/pieces/')
       );
     }
@@ -81,7 +84,7 @@ export function Layout() {
       </a>
 
       <header
-        className={`site-header${isHome ? ' site-header--overlay' : ''}`}
+        className={`site-header${hasOverlayCover ? ' site-header--overlay' : ''}`}
       >
         <div className="site-header__inner">
           <TransitionLink
